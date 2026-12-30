@@ -311,10 +311,8 @@
     return "dot-none";
   }
 
-  function hasConciseFor(unit) {
-    if (!unit || unit.level !== "foundation" || unit.paper_code !== "1") return false;
-    const files = state.p1ConciseMap[unit.code];
-    return Boolean(files && files.length);
+  function hasConciseFor() {
+    return false;
   }
 
   /* ==================== EXACT SINGLE-UNIT MARKDOWN PARSER + RANGE FETCH ==================== */
@@ -1772,7 +1770,7 @@
     document.querySelectorAll("[data-download-pack]").forEach((b) => {
       b.onclick = () => {
         const id = b.dataset.downloadPack;
-        if (id === "fnd-p1-sample") window.open("data/p1_concise/p1b01_meaning_scope_users_accounting_concepts.md", "_blank");
+        if (id === "fnd-p1-sample") window.open("data/papers/foundation-P1.md", "_blank");
         else if (CFG.WORKER_URL) window.open(`${CFG.WORKER_URL.replace(/\/$/, "")}/api/download?product=${encodeURIComponent(id)}`, "_blank");
         else alert("Connect Cloudflare Worker + R2 in config.js to serve paid zip downloads.");
       };
@@ -2091,8 +2089,7 @@
       getJson("data/catalog.json", { products: [] }),
       getJson("data/paper_patterns.json", { levels: [] }),
       getJson("data/study_guides.json", { core_method: [], level_roadmaps: [] }),
-      getJson("data/p1_concise_map.json", {}),
-    ]).then(([idx, uIdx, tbIdx, rmp, cat, pat, gd, p1m]) => {
+    ]).then(([idx, uIdx, tbIdx, rmp, cat, pat, gd]) => {
       state.searchIndex = idx;
       state.unitManifest = uIdx;
       state.tbManifest = tbIdx;
@@ -2100,7 +2097,6 @@
       state.catalog = cat;
       state.patterns = pat;
       state.guides = gd;
-      state.p1ConciseMap = p1m;
       state.caDataLoaded = true;
       if (state.view === "home") renderHomeView();
     });
