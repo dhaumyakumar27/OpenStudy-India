@@ -32,17 +32,20 @@
   const STORE_NOTES_KEY = "ca_notes_personal_v1";
   const STORE_PURCH_KEY = "caforge_local_purchases";
   const STORE_LAST_KEY = "openstudy_last_unit_v1";
+  const STORE_MOCK_KEY = "openstudy_mock_results_v1";
 
   const state = {
     view: "home",          // home | exam | study
     activeExamId: "ca",    // ca | gseb | cbse | ...
     activeStream: "science", // science | commerce | arts (for GSEB / CBSE Class 11-12)
     lastUnit: null,        // { unitId, code, title, level, paperCode, ts }
+    mockResults: {},       // unitId -> { unitId, code, title, level, paperCode, score, total, pct, correct, partial, wrong, attempts, lastTs }
+    mockDrafts: {},        // unitId -> { mcq:{}, tf:{}, desc:{}, submitted:false, grade:null }
     level: "foundation",   // roadmap | foundation | intermediate | final
     paperCode: "1",
     filter: "ALL",
-    rightTab: "textbook",  // textbook | notes | concise | raw | pdf | split | patterns | guide | store
-    lastTextTab: "textbook", // remembers textbook vs notes vs concise inside Split view
+    rightTab: "textbook",  // textbook | concise | questions
+    lastTextTab: "textbook",
     selectedUnitId: null,
     selectedRmpUnitId: "rmp-what-is-ca",
     selectedPage: 1,
@@ -59,6 +62,8 @@
     searchIndex: null,
     unitManifest: null,
     tbManifest: null,
+    conciseManifest: null,
+    questionsManifest: null,
     roadmapGuide: null,
     liveDates: null,
     liveDatesLoading: false,
@@ -133,6 +138,8 @@
 
   const l1Cache = new LRUCache(CACHE_RULES.L1_MAX_UNITS, CACHE_RULES.L1_MAX_BYTES);
   const tbL1Cache = new LRUCache(CACHE_RULES.L1_MAX_UNITS, 5 * 1024 * 1024);
+  const conciseL1Cache = new LRUCache(CACHE_RULES.L1_MAX_UNITS, 2 * 1024 * 1024);
+  const questionsL1Cache = new LRUCache(CACHE_RULES.L1_MAX_UNITS, 3 * 1024 * 1024);
 
   /* ==================== L2 PERSISTENT INDEXEDDB LRU CACHE ==================== */
   let idbPromise = null;
@@ -226,7 +233,28 @@
     try { state.statuses = JSON.parse(localStorage.getItem(STORE_STATUS_KEY) || "{}"); } catch {}
     try { state.personalNotes = JSON.parse(localStorage.getItem(STORE_NOTES_KEY) || "{}"); } catch {}
     try { JSON.parse(localStorage.getItem(STORE_PURCH_KEY) || "[]").forEach((x) => state.purchases.add(x)); } catch {}
+    try { state.mockResults = JSON.parse(localStorage.getItem(STORE_MOCK_KEY) || "{}"); } catch {}
     if (localStorage.getItem("ca_notes_theme") === "dark") document.body.classList.add("theme-dark");
+  }
+
+  function saveMockResult(unit, summary) {
+    const prev = state.mockResults[unit.id];
+    state.mockResults[unit.id] = {
+      unitId: unit.id,
+      code: unit.code,
+      title: unit.title,
+      level: unit.level,
+      paperCode: unit.paper_code,
+      score: summary.score,
+      total: summary.total,
+      pct: summary.pct,
+      correct: summary.correct,
+      partial: summary.partial,
+      wrong: summary.wrong,
+      attempts: (prev?.attempts || 0) + 1,
+      lastTs: Date.now(),
+    };
+    try { localStorage.setItem(STORE_MOCK_KEY, JSON.stringify(state.mockResults)); } catch {}
   }
 
   function saveStatus(uid, val) {
@@ -243,13 +271,7 @@
     flashSaved("[SAVED LOCAL]");
   }
 
-  function flashSaved(label) {
-    const b = $("#saved-badge");
-    if (!b) return;
-    b.textContent = label;
-    b.style.color = "var(--orange)";
-    setTimeout(() => { b.style.color = ""; }, 700);
-  }
+  function flashSaved() { /* [SAVED LOCAL] badge removed from top bar per minimal UI */ }
 
   /* ==================== DATA LOOKUPS ==================== */
   function pdfUrl(unit, page = 1) {
@@ -558,6 +580,8 @@
     $("#btn-cache-clear")?.addEventListener("click", async () => {
       l1Cache.clear();
       tbL1Cache.clear();
+      conciseL1Cache.clear();
+      questionsL1Cache.clear();
       state.p1MdCache = {};
       state.lastFetchInfo = null;
       await idbClear();
@@ -665,9 +689,11 @@
     const readCnt = statusVals.filter((x) => x === "READ" || x === "BOTH").length;
     const impCnt = statusVals.filter((x) => x === "IMP" || x === "BOTH").length;
     const notesCnt = Object.keys(state.personalNotes).length;
-    const warmAll = [...tbL1Cache.entriesNewestFirst(), ...l1Cache.entriesNewestFirst()];
+    const warmAll = [...tbL1Cache.entriesNewestFirst(), ...conciseL1Cache.entriesNewestFirst(), ...questionsL1Cache.entriesNewestFirst()];
     const totalCaUnits = allUnits().length || 371;
     const last = state.lastUnit;
+    const mockRows = Object.values(state.mockResults).sort((a, b) => (b.lastTs || 0) - (a.lastTs || 0));
+    const avgPct = mockRows.length ? Math.round(mockRows.reduce((s, r) => s + (r.pct || 0), 0) / mockRows.length) : 0;
 
     el.innerHTML = `<div class="plat-wrap">
       ${location.protocol === "file:" ? `
@@ -693,7 +719,7 @@
       <section aria-label="Student Dashboard">
         <div class="genre-head" style="margin-bottom:10px;">
           <h2>Student Dashboard</h2>
-          <span>Stored 100% locally in your browser · No login required</span>
+          <span>Unit-wise progress &amp; mock test tracker saved locally</span>
         </div>
         <div class="dash-grid">
           <div class="dash-card is-clickable" id="dash-continue">
@@ -704,7 +730,7 @@
           <div class="dash-card">
             <div class="dash-label">Progress (Local)</div>
             <div class="dash-val">${readCnt} READ · ${impCnt} IMP</div>
-            <div class="dash-meta">${totalCaUnits} live CA units · ${notesCnt} personal notes</div>
+            <div class="dash-meta">${totalCaUnits} live CA units</div>
           </div>
           <div class="dash-card is-clickable" id="dash-ca-live">
             <div class="dash-label">Live Exam Dates</div>
@@ -712,10 +738,37 @@
             <div class="dash-meta">Pulls live from icai.org on open →</div>
           </div>
           <div class="dash-card">
-            <div class="dash-label">Warm Note Cache</div>
-            <div class="dash-val">${warmAll.length}/${CACHE_RULES.L1_MAX_UNITS} hot (0ms)</div>
-            <div class="dash-meta">${warmAll.length ? esc(warmAll.slice(0, 3).map((w) => w.code).join(", ")) : "Click units to keep 3–12 hot"}</div>
+            <div class="dash-label">Mock Test Track</div>
+            <div class="dash-val">${mockRows.length ? `${mockRows.length} units · ${avgPct}%` : "0 attempted"}</div>
+            <div class="dash-meta">${mockRows.length ? `Avg accuracy across attempts` : "Open any unit → Questions tab"}</div>
           </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
+            <strong style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.05em;">Unit-Wise Mock Test Tracker</strong>
+            ${mockRows.length ? `<button type="button" class="btn-outline" id="btn-clear-mock-history" style="height:24px;padding:0 8px;font-size:10px;">Clear Track</button>` : ""}
+          </div>
+          ${mockRows.length ? `
+            <div style="overflow-x:auto;">
+              <table class="dash-mock-table">
+                <thead><tr><th>Unit</th><th>Score</th><th>Accuracy</th><th>C / P / W</th><th>Attempts</th><th>Action</th></tr></thead>
+                <tbody>
+                  ${mockRows.map((r) => `
+                    <tr>
+                      <td><code style="font-weight:700;color:var(--orange);">${esc(r.code)}</code> <b>${esc(r.title)}</b></td>
+                      <td><b>${r.score} / ${r.total}</b></td>
+                      <td><span class="mock-score-pill ${r.pct >= 50 ? "is-pass" : "is-warn"}">${r.pct}%</span></td>
+                      <td style="font-family:var(--mono);font-size:11.5px;">${r.correct} / ${r.partial} / ${r.wrong}</td>
+                      <td style="font-family:var(--mono);font-size:11.5px;">×${r.attempts}</td>
+                      <td><button type="button" class="btn-outline" data-open-mock-unit="${esc(r.unitId)}" style="height:24px;padding:0 8px;font-size:10.5px;">Retake →</button></td>
+                    </tr>`).join("")}
+                </tbody>
+              </table>
+            </div>` : `
+            <div class="concept-card" style="margin-bottom:0;font-size:12.5px;color:var(--ink-2);">
+              No mock tests submitted yet. Open any unit in <b>CA</b>, switch to the <b>Questions</b> tab, tick MCQs / True-False or write theory/numerical answers, and press <b>Submit Test</b> to track unit-wise accuracy here.
+            </div>`}
         </div>
       </section>
 
@@ -757,6 +810,18 @@
     el.querySelector("#dash-ca-live")?.addEventListener("click", async () => {
       await ensureCaDataLoaded();
       goStudyCa("roadmap");
+    });
+    el.querySelector("#btn-clear-mock-history")?.addEventListener("click", () => {
+      state.mockResults = {};
+      try { localStorage.removeItem(STORE_MOCK_KEY); } catch {}
+      renderHomeView();
+    });
+    el.querySelectorAll("[data-open-mock-unit]").forEach((b) => {
+      b.onclick = async () => {
+        await ensureCaDataLoaded();
+        state.rightTab = "questions";
+        jumpToUnitById(b.dataset.openMockUnit, 1, false);
+      };
     });
   }
 
@@ -1046,8 +1111,6 @@
       pEl.textContent = "OPENSTUDY";
       cEl.textContent = "Home";
       uEl.textContent = "Dashboard & Exams";
-      $("#btn-tool-split").classList.remove("is-active");
-      $("#btn-tool-pdf").classList.remove("is-active");
       return;
     }
     if (state.view === "exam") {
@@ -1055,8 +1118,6 @@
       pEl.textContent = ex ? ex.code : "EXAM";
       cEl.textContent = ex ? ex.body : "Select";
       uEl.textContent = "RMP & Levels";
-      $("#btn-tool-split").classList.remove("is-active");
-      $("#btn-tool-pdf").classList.remove("is-active");
       return;
     }
     if (state.level === "roadmap") {
@@ -1064,8 +1125,6 @@
       pEl.textContent = "CA · RMP";
       cEl.textContent = ru ? ru.chapterLabel : "Zero → CA Final";
       uEl.textContent = ru ? ru.label : "Complete Roadmap";
-      $("#btn-tool-split").classList.remove("is-active");
-      $("#btn-tool-pdf").classList.remove("is-active");
       return;
     }
     const u = selectedUnit();
@@ -1078,8 +1137,6 @@
     pEl.textContent = `P${u.paper_code}`;
     cEl.textContent = `Chapter ${u.chapter}`;
     uEl.textContent = u.unit > 0 ? `Unit ${u.unit}: ${u.title}` : u.title;
-    $("#btn-tool-split").classList.toggle("is-active", state.rightTab === "split");
-    $("#btn-tool-pdf").classList.toggle("is-active", state.rightTab === "pdf");
   }
 
   function renderPapers() {
@@ -1278,13 +1335,9 @@
   function renderSubbarStatus() {
     const isRmp = state.level === "roadmap";
     const u = isRmp ? null : selectedUnit();
-    const conciseTab = $("#tab-concise");
-    if (conciseTab) conciseTab.hidden = !hasConciseFor(u);
     document.querySelectorAll(".sub-tab").forEach((t) => {
-      const k = t.dataset.rtab;
-      if (isRmp && ["textbook", "concise", "raw", "pdf", "split"].includes(k)) t.hidden = true;
-      else if (k !== "concise") t.hidden = false;
-      t.classList.toggle("is-active", k === state.rightTab);
+      t.hidden = isRmp;
+      t.classList.toggle("is-active", t.dataset.rtab === state.rightTab);
     });
     const el = $("#subbar-status");
     const targetId = isRmp ? state.selectedRmpUnitId : u?.id;
@@ -1302,6 +1355,277 @@
         renderSubbarStatus();
       };
     });
+  }
+
+  /* ==================== CONCISE BULLETS & MOCK QUESTIONS FETCHER + GRADER ==================== */
+  async function fetchJsonlRange(manifest, cache, prefix, unitId) {
+    const entry = manifest?.units?.[unitId];
+    if (!entry) return null;
+    const t0 = performance.now();
+    const cacheKey = `${prefix}:${manifest.version}:${unitId}`;
+    const l1 = cache.get(cacheKey);
+    if (l1 && l1.hash === entry.hash) {
+      state.cacheStats.l1Hits += 1;
+      state.lastFetchInfo = { unitId, source: "L1 HIT", ms: Math.round(performance.now() - t0), bytes: l1.bytes, entry };
+      updateCachePill();
+      return l1;
+    }
+    const l2 = await idbGet(cacheKey, entry.hash);
+    if (l2) {
+      const obj = JSON.parse(l2.rawJson);
+      const rec = { key: cacheKey, unitId, code: entry.code, hash: entry.hash, bytes: l2.bytes, obj, lastUsed: Date.now(), hits: 1 };
+      cache.set(cacheKey, rec);
+      state.cacheStats.l2Hits += 1;
+      state.lastFetchInfo = { unitId, source: "IDB HIT", ms: Math.round(performance.now() - t0), bytes: rec.bytes, entry };
+      updateCachePill();
+      return rec;
+    }
+    const res = await fetch(new URL(entry.file, location.href).href, {
+      headers: { Range: `bytes=${entry.start_byte}-${entry.end_byte}` },
+      cache: "no-store",
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${entry.file}`);
+    let sliceBytes;
+    let sourceLabel;
+    if (res.status === 206) {
+      state.rangeSupport = true;
+      sliceBytes = new Uint8Array(await res.arrayBuffer());
+      sourceLabel = "RANGE 206";
+      state.cacheStats.range206 += 1;
+    } else {
+      state.rangeSupport = false;
+      sliceBytes = await sliceExactRangeFromStream(res, entry.start_byte, entry.end_byte);
+      sourceLabel = "STREAM SLICE";
+      state.cacheStats.streamSlice += 1;
+    }
+    const rawJson = utf8Decoder.decode(sliceBytes).trim();
+    const obj = JSON.parse(rawJson);
+    const rec = { key: cacheKey, unitId, code: entry.code, hash: entry.hash, bytes: sliceBytes.byteLength, obj, lastUsed: Date.now(), hits: 1 };
+    cache.set(cacheKey, rec);
+    idbPut({ key: cacheKey, unitId, code: entry.code, hash: entry.hash, bytes: rec.bytes, rawJson, ts: Date.now() });
+    state.lastFetchInfo = { unitId, source: sourceLabel, ms: Math.round(performance.now() - t0), bytes: rec.bytes, entry };
+    updateCachePill();
+    return rec;
+  }
+
+  function renderConciseBulletsHtml(u, cObj, entry) {
+    const refs = cObj.refs || {};
+    const hasRefs = (refs.standards?.length || refs.sections?.length || refs.cases?.length);
+    return `<div class="notes-container">
+      <div class="unit-hero">
+        <div class="unit-kicker">${esc(u.id)} · ${esc(u.code)} · ${esc(u.paper_title)}</div>
+        <h1 class="unit-h1">${esc(u.title)}</h1>
+        <div class="unit-provenance">
+          <span>Format: <b>Concise Bullet Notes</b></span>
+          <span>Bullets: <b>${cObj.bullet_count}</b></span>
+          <span>Pages: <b>${cObj.pages}</b></span>
+          ${entry ? `<span>Slice: <b>${fmtKB(entry.length_bytes)}</b></span>` : ""}
+        </div>
+      </div>
+      ${cObj.overview?.length ? `
+        <section class="concise-sec is-overview">
+          <h3><span>Unit Overview / Learning Outcomes</span></h3>
+          <ul class="concise-bullets">${cObj.overview.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+        </section>` : ""}
+      ${hasRefs ? `
+        <section class="concise-sec">
+          <h3><span>Sections, Standards &amp; Cases</span></h3>
+          <div class="meta-chips">
+            ${(refs.standards || []).map((x) => `<span class="m-chip">${esc(x)}</span>`).join("")}
+            ${(refs.sections || []).map((x) => `<span class="m-chip">${esc(x)}</span>`).join("")}
+            ${(refs.cases || []).map((x) => `<span class="m-chip">${esc(x)}</span>`).join("")}
+          </div>
+        </section>` : ""}
+      ${(cObj.sections || []).map((s) => `
+        <section class="concise-sec">
+          <h3><span>${esc(s.heading)}</span><span class="m-chip">p.${s.pdf_page}</span></h3>
+          <ul class="concise-bullets">${s.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+        </section>`).join("")}
+      ${cObj.summary?.length ? `
+        <section class="concise-sec is-summary">
+          <h3><span>Summary Points</span></h3>
+          <ul class="concise-bullets">${cObj.summary.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+        </section>` : ""}
+    </div>`;
+  }
+
+  function getMockDraft(uid) {
+    if (!state.mockDrafts[uid]) {
+      state.mockDrafts[uid] = { mcq: {}, tf: {}, desc: {}, submitted: false, grade: null };
+    }
+    return state.mockDrafts[uid];
+  }
+
+  function gradeDescriptiveAnswer(userText, q) {
+    const raw = (userText || "").trim();
+    if (!raw) return { status: "wrong", score: 0, matchedTerms: [], matchedNums: [], missingTerms: q.key_terms || [], missingNums: q.key_numbers || [] };
+    const low = raw.toLowerCase();
+    const normNumsText = raw.replace(/,/g, "");
+    const terms = q.key_terms || [];
+    const nums = q.key_numbers || [];
+    const matchedTerms = terms.filter((t) => low.includes(t) || (t.length >= 5 && low.includes(t.slice(0, 5))));
+    const missingTerms = terms.filter((t) => !matchedTerms.includes(t));
+    const matchedNums = nums.filter((n) => normNumsText.includes(n));
+    const missingNums = nums.filter((n) => !matchedNums.includes(n));
+
+    const totalChecks = terms.length + nums.length;
+    if (totalChecks === 0) {
+      const status = raw.length >= 40 ? "correct" : raw.length >= 15 ? "partial" : "wrong";
+      return { status, score: status === "correct" ? 1 : status === "partial" ? 0.5 : 0, matchedTerms, matchedNums, missingTerms, missingNums };
+    }
+    // Weight numeric values slightly higher in accounting/maths answers
+    const numWeight = nums.length ? 0.45 : 0;
+    const termWeight = 1 - numWeight;
+    const numRatio = nums.length ? (matchedNums.length / nums.length) : 0;
+    const termRatio = terms.length ? (matchedTerms.length / terms.length) : 0;
+    const ratio = (numWeight * numRatio) + (termWeight * termRatio);
+    if (ratio >= 0.65) return { status: "correct", score: 1, matchedTerms, matchedNums, missingTerms, missingNums };
+    if (ratio >= 0.25) return { status: "partial", score: 0.5, matchedTerms, matchedNums, missingTerms, missingNums };
+    return { status: "wrong", score: 0, matchedTerms, matchedNums, missingTerms, missingNums };
+  }
+
+  function gradeMockTest(u, qObj, draft) {
+    let score = 0;
+    let total = 0;
+    let correct = 0;
+    let partial = 0;
+    let wrong = 0;
+    const details = {};
+
+    for (const m of (qObj.mcqs || [])) {
+      if (!m.answer) continue;
+      total += 1;
+      const picked = draft.mcq[m.id] || "";
+      if (picked === m.answer) { score += 1; correct += 1; details[m.id] = { status: "correct", picked, expected: m.answer }; }
+      else { wrong += 1; details[m.id] = { status: "wrong", picked, expected: m.answer }; }
+    }
+    for (const t of (qObj.tf || [])) {
+      if (!t.answer) continue;
+      total += 1;
+      const picked = draft.tf[t.id] || "";
+      if (picked === t.answer) { score += 1; correct += 1; details[t.id] = { status: "correct", picked, expected: t.answer }; }
+      else { wrong += 1; details[t.id] = { status: "wrong", picked, expected: t.answer }; }
+    }
+    for (const d of (qObj.descriptive || [])) {
+      if (!d.answer_text) continue;
+      total += 1;
+      const res = gradeDescriptiveAnswer(draft.desc[d.id] || "", d);
+      score += res.score;
+      if (res.status === "correct") correct += 1;
+      else if (res.status === "partial") partial += 1;
+      else wrong += 1;
+      details[d.id] = res;
+    }
+
+    const pct = total ? Math.round((score / total) * 100) : 0;
+    const summary = { score: Number(score.toFixed(1)), total, pct, correct, partial, wrong, details };
+    draft.submitted = true;
+    draft.grade = summary;
+    saveMockResult(u, summary);
+    return summary;
+  }
+
+  function renderQuestionsHtml(u, qObj, draft) {
+    const g = draft.submitted ? draft.grade : null;
+    const prev = state.mockResults[u.id];
+    if (!qObj.total) {
+      return `<div class="notes-container">
+        <div class="unit-hero"><div class="unit-kicker">${esc(u.id)} · END-OF-UNIT QUESTIONS</div><h1 class="unit-h1">${esc(u.title)}</h1></div>
+        <div class="concept-card is-summary"><div class="concept-term">No standalone Test Your Knowledge section in this unit PDF</div><div class="concept-body">Some ICAI intro/split units place combined chapter questions at the end of the final unit of the chapter. Check the next unit in this chapter!</div></div>
+      </div>`;
+    }
+
+    const renderMcq = (m) => {
+      const picked = draft.mcq[m.id] || "";
+      const res = g?.details?.[m.id];
+      const cardCls = res ? (res.status === "correct" ? "is-correct" : "is-wrong") : "";
+      return `<div class="q-card ${cardCls}" data-qcard="${esc(m.id)}">
+        <div class="q-stem-row"><span class="q-num">Q${esc(m.qno)}</span><div class="q-stem">${esc(m.text)}</div></div>
+        <div class="q-opts">
+          ${Object.entries(m.options).map(([k, val]) => {
+            let optCls = picked === k ? "is-picked" : "";
+            if (g && m.answer) {
+              if (k === m.answer) optCls = "is-right";
+              else if (picked === k && picked !== m.answer) optCls = "is-bad";
+            }
+            return `<label class="q-opt ${optCls}">
+              <input type="radio" name="mcq-${esc(m.id)}" value="${esc(k)}" ${picked === k ? "checked" : ""} ${g ? "disabled" : ""} data-mcq-id="${esc(m.id)}">
+              <span><b>(${esc(k)})</b> ${esc(val)}</span>
+            </label>`;
+          }).join("")}
+        </div>
+        ${g ? (m.answer
+          ? `<div class="q-feedback ${res.status === "correct" ? "is-correct" : "is-wrong"}"><span class="q-verdict ${res.status === "correct" ? "is-correct" : "is-wrong"}">${res.status === "correct" ? "✓ Correct" : "✗ Incorrect"}</span>Official Answer: <b>(${esc(m.answer)})</b>${m.explanation ? ` — ${esc(m.explanation)}` : ""}</div>`
+          : `<div class="q-feedback">Answer key not listed separately in this unit PDF.</div>`) : ""}
+      </div>`;
+    };
+
+    const renderTf = (t) => {
+      const picked = draft.tf[t.id] || "";
+      const res = g?.details?.[t.id];
+      const cardCls = res ? (res.status === "correct" ? "is-correct" : "is-wrong") : "";
+      return `<div class="q-card ${cardCls}">
+        <div class="q-stem-row"><span class="q-num">TF ${esc(t.qno)}</span><div class="q-stem">${esc(t.text)}</div></div>
+        <div class="q-tf-row">
+          ${["True", "False"].map((val) => {
+            let optCls = picked === val ? "is-picked" : "";
+            if (g && t.answer) {
+              if (val === t.answer) optCls = "is-right";
+              else if (picked === val && picked !== t.answer) optCls = "is-bad";
+            }
+            return `<label class="q-opt ${optCls}" style="flex:1;justify-content:center;">
+              <input type="radio" name="tf-${esc(t.id)}" value="${val}" ${picked === val ? "checked" : ""} ${g ? "disabled" : ""} data-tf-id="${esc(t.id)}">
+              <span>${val}</span>
+            </label>`;
+          }).join("")}
+        </div>
+        ${g ? (t.answer
+          ? `<div class="q-feedback ${res.status === "correct" ? "is-correct" : "is-wrong"}"><span class="q-verdict ${res.status === "correct" ? "is-correct" : "is-wrong"}">${res.status === "correct" ? "✓ Correct" : "✗ Incorrect"}</span>Official Answer: <b>${esc(t.answer)}</b>${t.explanation ? ` — ${esc(t.explanation)}` : ""}</div>`
+          : `<div class="q-feedback">Answer key not listed separately in this unit PDF.</div>`) : ""}
+      </div>`;
+    };
+
+    const renderDesc = (d) => {
+      const val = draft.desc[d.id] || "";
+      const res = g?.details?.[d.id];
+      const cardCls = res ? (res.status === "correct" ? "is-correct" : res.status === "partial" ? "is-partial" : "is-wrong") : "";
+      return `<div class="q-card ${cardCls}">
+        <div class="q-stem-row"><span class="q-num">Q${esc(d.qno)}</span><div class="q-stem">${esc(d.text)}</div></div>
+        <textarea class="q-desc-box" rows="3" placeholder="Type your numerical answer or key theory points here..." ${g ? "readonly" : ""} data-desc-id="${esc(d.id)}">${esc(val)}</textarea>
+        ${g ? (d.answer_text
+          ? `<div class="q-feedback ${res.status === "correct" ? "is-correct" : res.status === "partial" ? "is-partial" : "is-wrong"}">
+               <div><span class="q-verdict ${res.status === "correct" ? "is-correct" : res.status === "partial" ? "is-partial" : "is-wrong"}">${res.status === "correct" ? "✓ Correct Match" : res.status === "partial" ? "~ Partial Match" : "✗ Needs Review"}</span>
+               ${res.matchedNums?.length ? `<span>Numbers matched: <b>${esc(res.matchedNums.join(", "))}</b> · </span>` : ""}
+               ${res.matchedTerms?.length ? `<span>Keywords matched: <b>${esc(res.matchedTerms.join(", "))}</b></span>` : ""}</div>
+               <div style="margin-top:6px;"><b>Official Answer / Hint:</b> ${esc(d.answer_text)}</div>
+             </div>`
+          : `<div class="q-feedback">Official written solution is inside the Textbook tab for this unit (no separate answer block detected).</div>`) : ""}
+      </div>`;
+    };
+
+    return `<div class="notes-container">
+      <div class="unit-hero">
+        <div class="unit-kicker">${esc(u.id)} · MOCK TEST · END-OF-UNIT OFFICIAL QUESTIONS</div>
+        <h1 class="unit-h1">${esc(u.title)}</h1>
+      </div>
+      <div class="mock-head-bar">
+        <div style="font-size:12.5px;">
+          <b>${qObj.total} Questions</b> (${qObj.mcqs.length} MCQ · ${qObj.tf.length} T/F · ${qObj.descriptive.length} Theory/Numerical · ${qObj.auto_gradable} auto-graded)
+          ${prev ? `<div style="font-family:var(--mono);font-size:11px;color:var(--ink-muted);margin-top:2px;">Last saved: ${prev.score}/${prev.total} (${prev.pct}%) · ×${prev.attempts} attempts</div>` : ""}
+        </div>
+        ${g ? `<span class="mock-score-pill ${g.pct >= 50 ? "is-pass" : "is-warn"}">SCORE: ${g.score}/${g.total} (${g.pct}%) · ${g.correct}✓ ${g.partial}~ ${g.wrong}✗</span>` : `<span class="mock-score-pill">READY TO SUBMIT</span>`}
+      </div>
+      ${qObj.mcqs.length ? `<div class="q-group-title">Multiple Choice Questions (${qObj.mcqs.length})</div>${qObj.mcqs.map(renderMcq).join("")}` : ""}
+      ${qObj.tf.length ? `<div class="q-group-title">True / False (${qObj.tf.length})</div>${qObj.tf.map(renderTf).join("")}` : ""}
+      ${qObj.descriptive.length ? `<div class="q-group-title">Theory / Practical / Numerical Questions (${qObj.descriptive.length})</div>${qObj.descriptive.map(renderDesc).join("")}` : ""}
+      <div class="mock-submit-bar">
+        <span style="font-family:var(--mono);font-size:11px;color:var(--ink-muted);">${g ? `Saved to Dashboard · ${g.correct} correct, ${g.partial} partial, ${g.wrong} incorrect` : "Tick answers & type theory/numbers, then submit for auto-grading."}</span>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-outline" id="btn-mock-reset">${g ? "Retake Test" : "Clear Answers"}</button>
+          ${g ? "" : `<button type="button" class="btn-solid" id="btn-mock-submit">Submit Test &amp; Grade</button>`}
+        </div>
+      </div>
+    </div>`;
   }
 
   /* ==================== RENDER: RIGHT CLEAN HTML PANEL ==================== */
@@ -1660,8 +1984,73 @@
       return;
     }
 
-    const useConcise = state.rightTab === "concise" || (state.rightTab === "split" && state.lastTextTab === "concise" && hasConciseFor(u));
-    const useTextbook = state.rightTab === "textbook" || (state.rightTab === "split" && state.lastTextTab === "textbook");
+    if (state.rightTab === "concise") {
+      const cEntry = state.conciseManifest?.units?.[u.id];
+      if (!cEntry) {
+        out.innerHTML = `<div class="notes-container"><div class="concept-card is-summary"><div class="concept-term">Concise index not loaded</div><div class="concept-body">Re-run <code>python3 CA/scripts/build_concise_and_questions.py</code>.</div></div></div>`;
+        return;
+      }
+      out.innerHTML = `<div class="notes-container"><div class="unit-loading">Loading concise bullet notes for <b>${esc(u.id)}</b>...</div></div>`;
+      try {
+        const cRec = await fetchJsonlRange(state.conciseManifest, conciseL1Cache, "cs", u.id);
+        if (seq !== state.renderSeq) return;
+        out.innerHTML = renderConciseBulletsHtml(u, cRec.obj, cEntry);
+      } catch (err) {
+        if (seq !== state.renderSeq) return;
+        out.innerHTML = `<div class="notes-container"><div class="concept-card is-summary"><div class="concept-term">Could not load concise notes</div><div class="concept-body">${esc(err.message)}</div></div></div>`;
+      }
+      out.scrollTop = 0;
+      return;
+    }
+
+    if (state.rightTab === "questions") {
+      const qEntry = state.questionsManifest?.units?.[u.id];
+      if (!qEntry) {
+        out.innerHTML = `<div class="notes-container"><div class="concept-card is-summary"><div class="concept-term">Questions index not loaded</div><div class="concept-body">Re-run <code>python3 CA/scripts/build_concise_and_questions.py</code>.</div></div></div>`;
+        return;
+      }
+      out.innerHTML = `<div class="notes-container"><div class="unit-loading">Loading end-of-unit questions for <b>${esc(u.id)}</b>...</div></div>`;
+      try {
+        const qRec = await fetchJsonlRange(state.questionsManifest, questionsL1Cache, "qs", u.id);
+        if (seq !== state.renderSeq) return;
+        const draft = getMockDraft(u.id);
+        out.innerHTML = renderQuestionsHtml(u, qRec.obj, draft);
+        out.querySelectorAll("[data-mcq-id]").forEach((inp) => {
+          inp.onchange = () => {
+            draft.mcq[inp.dataset.mcqId] = inp.value;
+            const grp = inp.closest(".q-opts");
+            grp?.querySelectorAll(".q-opt").forEach((l) => l.classList.remove("is-picked"));
+            inp.closest(".q-opt")?.classList.add("is-picked");
+          };
+        });
+        out.querySelectorAll("[data-tf-id]").forEach((inp) => {
+          inp.onchange = () => {
+            draft.tf[inp.dataset.tfId] = inp.value;
+            const grp = inp.closest(".q-tf-row");
+            grp?.querySelectorAll(".q-opt").forEach((l) => l.classList.remove("is-picked"));
+            inp.closest(".q-opt")?.classList.add("is-picked");
+          };
+        });
+        out.querySelectorAll("[data-desc-id]").forEach((ta) => {
+          ta.oninput = () => { draft.desc[ta.dataset.descId] = ta.value; };
+        });
+        out.querySelector("#btn-mock-submit")?.addEventListener("click", () => {
+          gradeMockTest(u, qRec.obj, draft);
+          renderReader();
+        });
+        out.querySelector("#btn-mock-reset")?.addEventListener("click", () => {
+          state.mockDrafts[u.id] = { mcq: {}, tf: {}, desc: {}, submitted: false, grade: null };
+          renderReader();
+        });
+      } catch (err) {
+        if (seq !== state.renderSeq) return;
+        out.innerHTML = `<div class="notes-container"><div class="concept-card is-summary"><div class="concept-term">Could not load questions</div><div class="concept-body">${esc(err.message)}</div></div></div>`;
+      }
+      return;
+    }
+
+    const useConcise = false;
+    const useTextbook = true;
     const unitEntry = state.unitManifest?.units?.[u.id];
     const tbEntry = state.tbManifest?.units?.[u.id];
 
@@ -1910,24 +2299,12 @@
       if (state.cacheDrawerOpen) renderCacheDrawer();
     };
 
-    // Top-right 9 circular buttons
+    // Top-right 4 circular buttons (Tree, Search, Theme, Grid)
     $("#btn-tool-tree").onclick = (e) => {
       $("#workspace-shell").classList.toggle("tree-hidden");
       e.currentTarget.classList.toggle("is-active");
     };
-    $("#btn-tool-split").onclick = () => {
-      state.rightTab = state.rightTab === "split" ? state.lastTextTab : "split";
-      renderTopCrumb(); renderSubbarStatus(); renderReader();
-    };
     $("#btn-tool-search").onclick = openSearch;
-    $("#btn-tool-note").onclick = () => {
-      const u = selectedUnit();
-      if (!u) return;
-      $("#note-dialog-title").textContent = `Note · ${u.id}`;
-      $("#note-textarea").value = state.personalNotes[u.id] || "";
-      $("#note-overlay").hidden = false;
-      $("#note-textarea").focus();
-    };
     $("#btn-tool-theme").onclick = () => {
       document.body.classList.toggle("theme-dark");
       localStorage.setItem("ca_notes_theme", document.body.classList.contains("theme-dark") ? "dark" : "light");
@@ -1935,26 +2312,6 @@
     $("#btn-tool-grid").onclick = (e) => {
       document.body.classList.toggle("no-grid");
       e.currentTarget.classList.toggle("is-active", !document.body.classList.contains("no-grid"));
-    };
-    $("#btn-tool-pdf").onclick = () => {
-      state.rightTab = state.rightTab === "pdf" ? state.lastTextTab : "pdf";
-      renderTopCrumb(); renderSubbarStatus(); renderReader();
-    };
-    $("#btn-tool-download").onclick = downloadCurrentUnitHtml;
-    $("#btn-tool-menu").onclick = () => {
-      if (state.view !== "study") {
-        state.view = "study";
-        state.activeExamId = "ca";
-        if (!state.selectedUnitId) {
-          const first = unitsForCurrentPaper()[0];
-          if (first) state.selectedUnitId = first.id;
-        }
-        state.rightTab = "store";
-        renderAll();
-        return;
-      }
-      state.rightTab = state.rightTab === "store" ? state.lastTextTab : "store";
-      renderTopCrumb(); renderSubbarStatus(); renderReader();
     };
 
     // Overlays
@@ -2085,14 +2442,18 @@
       getJson("data/search_index.json", { units: [] }),
       getJson("data/paper_units_index.json", { units: {}, aliases: {} }),
       getJson("data/textbook_index.json", { units: {}, aliases: {} }),
+      getJson("data/concise_index.json", { units: {} }),
+      getJson("data/questions_index.json", { units: {} }),
       getJson("data/roadmap_guide.json", null),
       getJson("data/catalog.json", { products: [] }),
       getJson("data/paper_patterns.json", { levels: [] }),
       getJson("data/study_guides.json", { core_method: [], level_roadmaps: [] }),
-    ]).then(([idx, uIdx, tbIdx, rmp, cat, pat, gd]) => {
+    ]).then(([idx, uIdx, tbIdx, cIdx, qIdx, rmp, cat, pat, gd]) => {
       state.searchIndex = idx;
       state.unitManifest = uIdx;
       state.tbManifest = tbIdx;
+      state.conciseManifest = cIdx;
+      state.questionsManifest = qIdx;
       state.roadmapGuide = rmp;
       state.catalog = cat;
       state.patterns = pat;
@@ -2147,10 +2508,8 @@
     if (sb) {
       const { data } = await sb.auth.getSession();
       state.user = data?.session?.user || null;
-      if (state.user) $("#saved-badge").textContent = "[SYNCED]";
       sb.auth.onAuthStateChange((_e, sess) => {
         state.user = sess?.user || null;
-        $("#saved-badge").textContent = state.user ? "[SYNCED]" : "[SAVED LOCAL]";
       });
     }
     updateCachePill();
