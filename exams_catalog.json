@@ -1,0 +1,394 @@
+{
+  "brand": "OPENSTUDY INDIA",
+  "tagline": "Free structured study workspace for Indian official curricula & exams — directory tree, textbook blocks, live exam dates, zero fluff.",
+  "plan_note": "Core structure, official links & progress tracker stay free. Optional ~₹99/mo AI doubt tutor & timed mock packs planned later.",
+  "genres": [
+    {
+      "id": "finance",
+      "label": "01 · Finance & Professional Accounting",
+      "desc": "Statutory commerce, accounting, corporate law, taxation & audit exams.",
+      "exams": ["ca", "cs", "cma"]
+    },
+    {
+      "id": "school",
+      "label": "02 · School Boards (Class 1–12)",
+      "desc": "State & central school boards with Class 1–10 and Class 11–12 Science, Commerce & Arts streams.",
+      "exams": ["gseb", "cbse", "nios"]
+    },
+    {
+      "id": "civil-law",
+      "label": "03 · Civil Services, Law & Regulatory",
+      "desc": "Public administration, Bare Acts, court judgments & economic survey powered tracks.",
+      "exams": ["upsc", "gpsc", "clat", "rbi-sebi"]
+    },
+    {
+      "id": "higher-ed",
+      "label": "04 · Entrance & Higher Education",
+      "desc": "National university entrance, engineering, medical, lectureship & open university syllabi.",
+      "exams": ["jee", "neet", "cuet", "ugc-net", "ignou"]
+    }
+  ],
+  "exams": {
+    "ca": {
+      "id": "ca",
+      "code": "CA",
+      "name": "Chartered Accountancy",
+      "body": "ICAI",
+      "genre": "finance",
+      "status": "LIVE",
+      "status_label": "LIVE · 371 UNITS",
+      "legal_tier": "Official BoS links free · Local study JSONL · Sell only original tools/notes",
+      "portal_url": "https://boslive.icai.org",
+      "official_exam_url": "https://www.icai.org/category/announcements",
+      "short": "Foundation → Intermediate → 2-Yr Articleship & SPOM → Final (371 units, 20,553 pages indexed).",
+      "roadmap": {
+        "title": "Zero to CA Final Roadmap + Live ICAI Dates",
+        "desc": "Complete beginner handbook (eligibility, fees, timeline, 7 steps, patterns, weightage, portals) with live dates fetched directly from icai.org.",
+        "action": "live_ca_roadmap"
+      },
+      "levels": [
+        { "id": "foundation", "code": "FND", "name": "CA Foundation", "meta": "4 Papers · 101 Units · 3,266 Pages · Thrice/yr (Jan/May/Sep)", "status": "LIVE", "papers_hint": "P1 Accounting · P2 Business Laws · P3 Quant Aptitude · P4 Economics" },
+        { "id": "intermediate", "code": "INT", "name": "CA Intermediate", "meta": "6 Papers (8 Modules) · 126 Units · 7,980 Pages · Thrice/yr", "status": "LIVE", "papers_hint": "P1 Adv Acc · P2 Laws · P3A/3B Tax · P4 Costing · P5 Audit · P6A/6B FM & SM" },
+        { "id": "final", "code": "FIN", "name": "CA Final", "meta": "6 Papers (5 Modules + IBS Open Book) · 144 Units · 9,307 Pages · Twice/yr (May/Nov)", "status": "LIVE", "papers_hint": "P1 FR · P2 AFM · P3 Audit · P4 DT · P5 IDT · P6 IBS (Open Book)" }
+      ]
+    },
+    "cs": {
+      "id": "cs",
+      "code": "CS",
+      "name": "Company Secretary",
+      "body": "ICSI",
+      "genre": "finance",
+      "status": "NEXT",
+      "status_label": "PLANNED NEXT",
+      "legal_tier": "Bare Acts (Sec. 52(1)(q)) + Official ICSI Syllabus Links",
+      "portal_url": "https://www.icsi.edu",
+      "official_exam_url": "https://www.icsi.edu/student/academic-portal/",
+      "short": "Corporate law, governance, SEBI & compliance track (~70% Bare Acts overlap with CA).",
+      "roadmap": {
+        "title": "CS Roadmap (CSEET → Executive → Professional)",
+        "desc": "Entry via Class 12/Graduation (CSEET or Direct Entry), 21-month practical training, and ICSI Membership (ACS).",
+        "points": [
+          "Stage 1 — CSEET (Company Secretary Executive Entrance Test, 4 MCQ/Viva papers).",
+          "Stage 2 — CS Executive (Group 1 & Group 2, 7 papers covering Company Law, Tax, SEBI, Economic Laws).",
+          "Stage 3 — CS Professional (Group 1 & Group 2, Governance, Drafting, Due Diligence, Open-Book Electives).",
+          "Training — EDP + 21-month practical training + CLDP before ACS membership."
+        ]
+      },
+      "levels": [
+        { "id": "cseet", "code": "CSEET", "name": "CSEET", "meta": "4 Papers · Objective", "status": "SOON", "papers_hint": "Business Comm · Legal Aptitude · Economics · Current Affairs" },
+        { "id": "exec", "code": "EXEC", "name": "CS Executive", "meta": "7 Papers · 2 Groups", "status": "SOON", "papers_hint": "Jurisprudence · Company Law · SBIL · CAFM · CMSL · ECIPL · Tax" },
+        { "id": "prof", "code": "PROF", "name": "CS Professional", "meta": "7 Papers · 2 Groups", "status": "SOON", "papers_hint": "ESG · Drafting · Compliance · Restructuring · Electives" }
+      ]
+    },
+    "cma": {
+      "id": "cma",
+      "code": "CMA",
+      "name": "Cost & Management Accountancy",
+      "body": "ICMAI",
+      "genre": "finance",
+      "status": "NEXT",
+      "status_label": "PLANNED NEXT",
+      "legal_tier": "Official ICMAI Portal Links + Original Notes/Mocks",
+      "portal_url": "https://icmai.in",
+      "official_exam_url": "https://icmai.in/studentswebsite/Student-Syllabus.php",
+      "short": "Costing, financial accounting, corporate laws, tax & strategic management (~70% overlap with CA).",
+      "roadmap": {
+        "title": "CMA Roadmap (Foundation → Inter → Final)",
+        "desc": "Conducted twice a year (June & December) by ICMAI. Direct Entry available for graduates.",
+        "points": [
+          "Foundation — 4 Papers (Laws & Comm, Accounting, Maths & Stats, Economics & Mgmt).",
+          "Intermediate — 8 Papers (2 Groups of 4: Financial Acc, Laws, DT/IDT, Costing, OMSM, Corporate Acc & Audit, FMDA, MA).",
+          "Final — 8 Papers (2 Groups of 4: Corporate Laws, SFM, DT, SCM, Cost & Mgmt Audit, CFR, IDT, Elective).",
+          "Practical Training — 15 months before Final appearance + Skill Training."
+        ]
+      },
+      "levels": [
+        { "id": "fnd", "code": "FND", "name": "CMA Foundation", "meta": "4 Papers · June / Dec", "status": "SOON", "papers_hint": "Laws · Accounting · Maths/Stats · Economics" },
+        { "id": "int", "code": "INT", "name": "CMA Intermediate", "meta": "8 Papers · 2 Groups", "status": "SOON", "papers_hint": "FA · Laws · DT/IDT · Costing · OMSM · Audit · FMDA · MA" },
+        { "id": "fin", "code": "FIN", "name": "CMA Final", "meta": "8 Papers · 2 Groups", "status": "SOON", "papers_hint": "Corp Law · SFM · DT · SCM · Audit · CFR · IDT · Elective" }
+      ]
+    },
+    "gseb": {
+      "id": "gseb",
+      "code": "GSEB",
+      "name": "Gujarat Board (Class 1–12)",
+      "body": "GSEB / GSSTB",
+      "genre": "school",
+      "status": "BLUEPRINT",
+      "status_label": "CURRICULUM MAP LIVE",
+      "legal_tier": "Official GSSTB textbooks free to link · Original guides/MCQs for monetization",
+      "portal_url": "https://gsstb.gujarat.gov.in",
+      "official_exam_url": "https://www.gseb.org",
+      "short": "Class 1–10 (SSC) and Class 11–12 (HSC) across Science (Grp A/B), Commerce & Arts streams.",
+      "roadmap": {
+        "title": "GSEB Roadmap (Class 1 → 10 SSC → 11–12 HSC Stream Choice → College / CA / JEE / NEET)",
+        "desc": "Gujarat Secondary and Higher Secondary Education Board (GSEB) conducts Class 10 (SSC) and Class 12 (HSC) board exams; textbooks are published by GSSTB in Gujarati, English & Hindi mediums.",
+        "points": [
+          "Primary (Class 1–5) & Upper Primary (Class 6–8): Core literacy, numeracy, EVS/Science, Social Science & languages.",
+          "Secondary (Class 9–10 · SSC Board): Mandatory 10th board exam. Core subjects: Maths, Science, Social Science, English, Gujarati/Hindi, Sanskrit/Computer.",
+          "After Class 10 — Choose Your Stream for Class 11–12 (HSC): Science (Group A Maths → Engineering/JEE/GUJCET; Group B Bio → Medical/NEET/GUJCET; AB Both), Commerce (→ CA/CS/CMA/BBA/B.Com), or Arts (→ Law/CLAT/UPSC/Humanities).",
+          "Official Textbooks: Download free from gsstb.gujarat.gov.in; exam timetables & results on gseb.org."
+        ]
+      },
+      "classes": [
+        { "id": "c1", "code": "C1", "band": "Primary (Class 1–5)", "name": "Class 1", "subjects": ["Gujarati / First Lang", "English", "Mathematics", "Environment / Kalrav"] },
+        { "id": "c2", "code": "C2", "band": "Primary (Class 1–5)", "name": "Class 2", "subjects": ["Gujarati / First Lang", "English", "Mathematics", "Environment / Kallol"] },
+        { "id": "c3", "code": "C3", "band": "Primary (Class 1–5)", "name": "Class 3", "subjects": ["Gujarati / First Lang", "English", "Mathematics", "EVS (Aaspas)"] },
+        { "id": "c4", "code": "C4", "band": "Primary (Class 1–5)", "name": "Class 4", "subjects": ["Gujarati / First Lang", "English", "Mathematics", "EVS (Aaspas)", "Hindi"] },
+        { "id": "c5", "code": "C5", "band": "Primary (Class 1–5)", "name": "Class 5", "subjects": ["Gujarati / First Lang", "English", "Mathematics", "EVS (Aaspas)", "Hindi"] },
+        { "id": "c6", "code": "C6", "band": "Upper Primary (Class 6–8)", "name": "Class 6", "subjects": ["Mathematics", "Science", "Social Science", "English", "Gujarati", "Hindi", "Sanskrit"] },
+        { "id": "c7", "code": "C7", "band": "Upper Primary (Class 6–8)", "name": "Class 7", "subjects": ["Mathematics", "Science", "Social Science", "English", "Gujarati", "Hindi", "Sanskrit"] },
+        { "id": "c8", "code": "C8", "band": "Upper Primary (Class 6–8)", "name": "Class 8", "subjects": ["Mathematics", "Science", "Social Science", "English", "Gujarati", "Hindi", "Sanskrit"] },
+        { "id": "c9", "code": "C9", "band": "Secondary (Class 9–10 · SSC)", "name": "Class 9", "subjects": ["Mathematics", "Science", "Social Science", "English", "Gujarati", "Hindi / Sanskrit", "Computer"] },
+        { "id": "c10", "code": "C10", "band": "Secondary (Class 9–10 · SSC Board)", "name": "Class 10 (SSC)", "subjects": ["Mathematics (Standard / Basic)", "Science", "Social Science", "English", "Gujarati", "Hindi / Sanskrit", "Computer"] }
+      ],
+      "hsc_classes": [
+        { "id": "c11", "code": "C11", "name": "Class 11 (HSC)" },
+        { "id": "c12", "code": "C12", "name": "Class 12 (HSC Board)" }
+      ],
+      "streams": [
+        {
+          "id": "science",
+          "name": "Science",
+          "meta": "Group A (Maths → Engg/JEE/GUJCET) · Group B (Biology → Medical/NEET/GUJCET)",
+          "subjects": ["Physics", "Chemistry", "Mathematics (Group A)", "Biology (Group B)", "English", "Computer / Sanskrit / Gujarati"]
+        },
+        {
+          "id": "commerce",
+          "name": "Commerce",
+          "meta": "Best feeder stream for CA / CS / CMA / BBA / B.Com / Finance",
+          "subjects": ["Elements of Accounts (Accountancy)", "Statistics", "Economics", "Org. of Commerce & Mgmt (OCM/BA)", "English", "Secretarial Practice (SPCC) / Computer", "Gujarati / Hindi"]
+        },
+        {
+          "id": "arts",
+          "name": "Arts / Humanities",
+          "meta": "Strong base for Law (CLAT), UPSC / GPSC, Psychology, Economics & Design",
+          "subjects": ["History", "Geography", "Political Science", "Economics", "Psychology", "Sociology", "Philosophy", "English", "Gujarati / Hindi / Sanskrit"]
+        }
+      ]
+    },
+    "cbse": {
+      "id": "cbse",
+      "code": "CBSE",
+      "name": "Central Board (NCERT Class 1–12)",
+      "body": "CBSE / NCERT",
+      "genre": "school",
+      "status": "BLUEPRINT",
+      "status_label": "CURRICULUM MAP LIVE",
+      "legal_tier": "NCERT books are CC BY-NC-ND — do NOT host raw PDFs; publish original notes/MCQs",
+      "portal_url": "https://ncert.nic.in/textbook.php",
+      "official_exam_url": "https://www.cbse.gov.in",
+      "short": "Class 1–10 and Class 11–12 Science, Commerce & Humanities mapped to NCERT/CBSE syllabus.",
+      "roadmap": {
+        "title": "CBSE / NCERT Roadmap (Class 1–12 → CUET / JEE / NEET / CA)",
+        "desc": "National school curriculum aligned with JEE, NEET, CUET, and UPSC fundamentals.",
+        "points": [
+          "Class 1–8: Foundational literacy, Maths, Science, Social Science & languages.",
+          "Class 9–10 (Board): Maths (Standard/Basic), Science, Social Science, English + 2nd Language / IT.",
+          "Class 11–12 (Board): Choose Science (PCM/PCB), Commerce (Accounts/BST/Eco/Maths), or Arts/Humanities."
+        ]
+      },
+      "classes": [
+        { "id": "c1", "code": "C1", "band": "Primary (Class 1–5)", "name": "Class 1", "subjects": ["English", "Hindi", "Mathematics"] },
+        { "id": "c2", "code": "C2", "band": "Primary (Class 1–5)", "name": "Class 2", "subjects": ["English", "Hindi", "Mathematics"] },
+        { "id": "c3", "code": "C3", "band": "Primary (Class 1–5)", "name": "Class 3", "subjects": ["English", "Hindi", "Mathematics", "The World Around Us"] },
+        { "id": "c4", "code": "C4", "band": "Primary (Class 1–5)", "name": "Class 4", "subjects": ["English", "Hindi", "Mathematics", "EVS"] },
+        { "id": "c5", "code": "C5", "band": "Primary (Class 1–5)", "name": "Class 5", "subjects": ["English", "Hindi", "Mathematics", "EVS"] },
+        { "id": "c6", "code": "C6", "band": "Middle (Class 6–8)", "name": "Class 6", "subjects": ["Mathematics", "Science", "Social Science", "English", "Hindi / Sanskrit"] },
+        { "id": "c7", "code": "C7", "band": "Middle (Class 6–8)", "name": "Class 7", "subjects": ["Mathematics", "Science", "Social Science", "English", "Hindi / Sanskrit"] },
+        { "id": "c8", "code": "C8", "band": "Middle (Class 6–8)", "name": "Class 8", "subjects": ["Mathematics", "Science", "Social Science", "English", "Hindi / Sanskrit"] },
+        { "id": "c9", "code": "C9", "band": "Secondary (Class 9–10)", "name": "Class 9", "subjects": ["Mathematics", "Science", "Social Science", "English", "Hindi / Sanskrit / IT"] },
+        { "id": "c10", "code": "C10", "band": "Secondary (Class 9–10 Board)", "name": "Class 10 (Board)", "subjects": ["Mathematics (Std/Basic)", "Science", "Social Science", "English", "Hindi / Sanskrit / IT"] }
+      ],
+      "hsc_classes": [
+        { "id": "c11", "code": "C11", "name": "Class 11" },
+        { "id": "c12", "code": "C12", "name": "Class 12 (Board)" }
+      ],
+      "streams": [
+        { "id": "science", "name": "Science", "meta": "PCM (Engineering / JEE) · PCB (Medical / NEET) · PCMB", "subjects": ["Physics", "Chemistry", "Mathematics", "Biology", "English Core", "Computer Science / Physical Ed"] },
+        { "id": "commerce", "name": "Commerce", "meta": "Ideal base for CA Foundation, CUET Commerce, Economics & Finance", "subjects": ["Accountancy", "Business Studies", "Economics", "Mathematics / Applied Maths", "English Core", "Informatics Practices"] },
+        { "id": "arts", "name": "Arts / Humanities", "meta": "Base for UPSC, CLAT, Psychology, Law & Social Sciences", "subjects": ["History", "Geography", "Political Science", "Economics", "Psychology", "Sociology", "English Core", "Legal Studies"] }
+      ]
+    },
+    "nios": {
+      "id": "nios",
+      "code": "NIOS",
+      "name": "National Open Schooling",
+      "body": "NIOS",
+      "genre": "school",
+      "status": "SOON",
+      "status_label": "COMING SOON",
+      "legal_tier": "All Rights Reserved — Link official PDFs free, write original study notes",
+      "portal_url": "https://www.nios.ac.in/online-course-material.aspx",
+      "official_exam_url": "https://sdmis.nios.ac.in",
+      "short": "Flexible Secondary (10th), Senior Secondary (12th) & Vocational open courses.",
+      "roadmap": { "title": "NIOS Open Schooling Roadmap", "desc": "Flexible on-demand & public exams (April/May & Oct/Nov) for Secondary & Senior Secondary.", "points": ["Secondary (10th equivalent) & Senior Secondary (12th equivalent).", "Transfer of Credit (TOC) allowed for up to 2 failed/passed board subjects."] },
+      "levels": [
+        { "id": "sec", "code": "10TH", "name": "Secondary (Class 10)", "meta": "Min 5 subjects", "status": "SOON", "papers_hint": "Languages · Maths · Science · Social Sci · Economics · Business" },
+        { "id": "srsec", "code": "12TH", "name": "Senior Secondary (Class 12)", "meta": "Science / Commerce / Arts", "status": "SOON", "papers_hint": "Accountancy · Economics · Physics · Chem · Bio · Maths · History" }
+      ]
+    },
+    "upsc": {
+      "id": "upsc",
+      "code": "UPSC",
+      "name": "Civil Services (CSE)",
+      "body": "UPSC",
+      "genre": "civil-law",
+      "status": "SOON",
+      "status_label": "COMING SOON",
+      "legal_tier": "Public-domain Budget, Economic Survey, Bare Acts & Committee Reports (Sec. 52(1)(q))",
+      "portal_url": "https://www.upsc.gov.in",
+      "official_exam_url": "https://upsconline.nic.in",
+      "short": "Prelims (GS + CSAT), Mains (Essay + GS I–IV + Optional) & Personality Test.",
+      "roadmap": { "title": "UPSC CSE Roadmap (IAS / IPS / IFS)", "desc": "Annual 3-stage exam open to graduates of any stream (21–32 yrs general).", "points": ["Prelims (Objective: GS Paper I + CSAT qualifying 33%).", "Mains (Descriptive: 9 papers incl. Essay, GS I–IV, 2 Optional papers).", "Interview / Personality Test (275 marks)."] },
+      "levels": [
+        { "id": "pre", "code": "PRE", "name": "Prelims", "meta": "GS-I + CSAT (Qualifying)", "status": "SOON", "papers_hint": "Polity · History · Geo · Economy · Env · Sci-Tech · Current" },
+        { "id": "mains", "code": "MAINS", "name": "Mains", "meta": "1,750 Marks · Descriptive", "status": "SOON", "papers_hint": "Essay · GS-I · GS-II · GS-III · GS-IV Ethics · Optional" },
+        { "id": "intv", "code": "INTV", "name": "Personality Test", "meta": "275 Marks", "status": "SOON", "papers_hint": "DAF-based board interview" }
+      ]
+    },
+    "gpsc": {
+      "id": "gpsc",
+      "code": "GPSC",
+      "name": "Gujarat Public Service",
+      "body": "GPSC",
+      "genre": "civil-law",
+      "status": "SOON",
+      "status_label": "COMING SOON",
+      "legal_tier": "Public-domain Acts, Gujarat Budget & Official Syllabus",
+      "portal_url": "https://gpsc.gujarat.gov.in",
+      "official_exam_url": "https://gpsc-ojas.gujarat.gov.in",
+      "short": "Class 1–2 Administrative Services, DySO / Mamlatdar & state-level exams.",
+      "roadmap": { "title": "GPSC Class 1–2 Roadmap", "desc": "Gujarat state civil service exams in Gujarati/English via GPSC-OJAS.", "points": ["Prelims (400 marks Objective: GS-I & GS-II).", "Mains (900 marks Descriptive: Gujarati, English, Essay, GS I–III).", "Interview (100 marks)."] },
+      "levels": [
+        { "id": "pre", "code": "PRE", "name": "Prelims", "meta": "GS-I + GS-II", "status": "SOON", "papers_hint": "History · Gujarat Heritage · Polity · Economy · Sci · Maths" },
+        { "id": "mains", "code": "MAINS", "name": "Mains", "meta": "6 Descriptive Papers", "status": "SOON", "papers_hint": "Gujarati · English · Essay · GS I–III" }
+      ]
+    },
+    "clat": {
+      "id": "clat",
+      "code": "CLAT",
+      "name": "Law & Bare Acts",
+      "body": "Consortium of NLUs",
+      "genre": "civil-law",
+      "status": "SOON",
+      "status_label": "PUBLIC DOMAIN TRACK",
+      "legal_tier": "Bare Acts & Court Judgments legally reusable with original commentary (Sec. 52(1)(q))",
+      "portal_url": "https://consortiumofnlus.ac.in",
+      "official_exam_url": "https://www.indiacode.nic.in",
+      "short": "CLAT UG/PG + Constitution, BNS, Contract Act & Supreme Court case summaries.",
+      "roadmap": { "title": "CLAT & Law Bare Acts Roadmap", "desc": "Gateway to 24+ NLUs — passage-based reading, legal reasoning & Bare Acts mastery.", "points": ["CLAT UG: 120 MCQs (English, Current Affairs, Legal Reasoning, Logical Reasoning, Quant).", "CLAT PG: Constitutional, Criminal, Contract, Corporate & Jurisprudence.", "Powered by public-domain India Code Bare Acts + SC judgments (no private headnotes)."] },
+      "levels": [
+        { "id": "ug", "code": "UG", "name": "CLAT UG", "meta": "5-Yr LLB · 120 MCQs", "status": "SOON", "papers_hint": "English · GK · Legal Reasoning · Logical · Quant" },
+        { "id": "pg", "code": "PG", "name": "CLAT PG & Bare Acts", "meta": "LLM · Public-domain Acts", "status": "SOON", "papers_hint": "Constitution · Contract · BNS · Tort · Corporate" }
+      ]
+    },
+    "rbi-sebi": {
+      "id": "rbi-sebi",
+      "code": "RBI/SEBI",
+      "name": "Regulatory Bodies",
+      "body": "RBI / SEBI",
+      "genre": "civil-law",
+      "status": "SOON",
+      "status_label": "COMING SOON",
+      "legal_tier": "Public-domain RBI/SEBI circulars, Acts & reports",
+      "portal_url": "https://opportunities.rbi.org.in",
+      "official_exam_url": "https://www.sebi.gov.in",
+      "short": "RBI Grade B & SEBI Grade A — finance, economics, management & securities law.",
+      "roadmap": { "title": "RBI Grade B / SEBI Grade A Roadmap", "desc": "High-overlap with CA Finance, Economics & Securities Law.", "points": ["Phase I Objective screening (GA, Quant, Reasoning, English).", "Phase II (ESI, Finance & Management, Descriptive English).", "Phase III Interview."] },
+      "levels": [
+        { "id": "rbi", "code": "RBI", "name": "RBI Grade B", "meta": "Phase I + II + Interview", "status": "SOON", "papers_hint": "ESI · Finance & Mgmt · English Descriptive" },
+        { "id": "sebi", "code": "SEBI", "name": "SEBI Grade A", "meta": "General / Legal / Accounts", "status": "SOON", "papers_hint": "Commerce · Accountancy · Mgmt · Finance · Companies Act · Costing" }
+      ]
+    },
+    "jee": {
+      "id": "jee",
+      "code": "JEE",
+      "name": "Engineering Entrance",
+      "body": "NTA / IITs",
+      "genre": "higher-ed",
+      "status": "SOON",
+      "status_label": "COMING SOON",
+      "legal_tier": "Original concept notes + MCQ/mock engine (aligned to NCERT syllabus, no mirrored PDFs)",
+      "portal_url": "https://jeemain.nta.nic.in",
+      "official_exam_url": "https://jeeadv.ac.in",
+      "short": "JEE Main & Advanced — Physics, Chemistry & Mathematics (Class 11–12 Science).",
+      "roadmap": { "title": "JEE Main → Advanced Roadmap", "desc": "Two sessions per year (Jan & April) for NITs/IIITs; top 2.5L qualify for JEE Advanced (IITs).", "points": ["Class 11–12 Physics, Chemistry & Mathematics.", "Original problem banks & timed CBT mock simulators."] },
+      "levels": [
+        { "id": "main", "code": "MAIN", "name": "JEE Main", "meta": "CBT · PCM", "status": "SOON", "papers_hint": "Physics · Chemistry · Mathematics" },
+        { "id": "adv", "code": "ADV", "name": "JEE Advanced", "meta": "2 Papers · IITs", "status": "SOON", "papers_hint": "Physics · Chemistry · Mathematics" }
+      ]
+    },
+    "neet": {
+      "id": "neet",
+      "code": "NEET",
+      "name": "Medical Entrance",
+      "body": "NTA / NMC",
+      "genre": "higher-ed",
+      "status": "SOON",
+      "status_label": "COMING SOON",
+      "legal_tier": "Original high-yield notes + MCQ engine (no mirrored NCERT PDFs)",
+      "portal_url": "https://neet.nta.nic.in",
+      "official_exam_url": "https://www.nmc.org.in",
+      "short": "NEET UG — Biology, Chemistry & Physics (Class 11–12 PCB).",
+      "roadmap": { "title": "NEET UG Roadmap", "desc": "Annual national entrance for MBBS, BDS & AYUSH courses across India.", "points": ["720 marks total (Biology 360, Chemistry 180, Physics 180).", "+4 correct / -1 negative marking."] },
+      "levels": [
+        { "id": "ug", "code": "UG", "name": "NEET UG", "meta": "720 Marks · PCB", "status": "SOON", "papers_hint": "Botany · Zoology · Chemistry · Physics" }
+      ]
+    },
+    "cuet": {
+      "id": "cuet",
+      "code": "CUET",
+      "name": "University Entrance",
+      "body": "NTA",
+      "genre": "higher-ed",
+      "status": "SOON",
+      "status_label": "COMING SOON",
+      "legal_tier": "Original domain notes + CBT mocks",
+      "portal_url": "https://cuet.nta.nic.in",
+      "official_exam_url": "https://www.nta.ac.in",
+      "short": "CUET UG & PG for DU, BHU, JNU & central universities across all streams.",
+      "roadmap": { "title": "CUET UG / PG Roadmap", "desc": "Language + Domain subjects + General Test for central university admissions.", "points": ["Commerce domains overlap cleanly with CA Foundation (Accountancy, BST, Economics, Maths)."] },
+      "levels": [
+        { "id": "ug", "code": "UG", "name": "CUET UG", "meta": "Lang + Domain + GT", "status": "SOON", "papers_hint": "Accounts · Eco · BST · Physics · History · Pol Sci" },
+        { "id": "pg", "code": "PG", "name": "CUET PG", "meta": "Domain Paper", "status": "SOON", "papers_hint": "M.Com · MBA · LLB · Economics · CS" }
+      ]
+    },
+    "ugc-net": {
+      "id": "ugc-net",
+      "code": "NET",
+      "name": "UGC NET / JRF",
+      "body": "NTA / UGC",
+      "genre": "higher-ed",
+      "status": "SOON",
+      "status_label": "COMING SOON",
+      "legal_tier": "Official syllabus + Original MCQs",
+      "portal_url": "https://ugcnet.nta.ac.in",
+      "official_exam_url": "https://www.ugc.gov.in",
+      "short": "Assistant Professor & JRF eligibility — Paper 1 Teaching/Research + Commerce/Law/Eco.",
+      "roadmap": { "title": "UGC NET Roadmap", "desc": "Held twice yearly (June & Dec) in CBT mode with zero negative marking.", "points": ["Paper 1 (50 Qs — Teaching, Research, DI, ICT, Higher Ed).", "Paper 2 (100 Qs — Subject specialization e.g. Commerce, Economics, Law, Mgmt)."] },
+      "levels": [
+        { "id": "p1", "code": "P1", "name": "Paper 1 (Common)", "meta": "50 MCQs · 100m", "status": "SOON", "papers_hint": "Teaching · Research · Reasoning · DI · ICT · People & Env" },
+        { "id": "p2", "code": "P2", "name": "Paper 2 (Subject)", "meta": "100 MCQs · 200m", "status": "SOON", "papers_hint": "Commerce · Management · Economics · Law" }
+      ]
+    },
+    "ignou": {
+      "id": "ignou",
+      "code": "IGNOU",
+      "name": "Open University",
+      "body": "IGNOU / eGyanKosh",
+      "genre": "higher-ed",
+      "status": "SOON",
+      "status_label": "REFERENCE INDEX",
+      "legal_tier": "All Rights Reserved — Link official eGyanKosh only",
+      "portal_url": "https://egyankosh.ac.in",
+      "official_exam_url": "https://www.ignou.ac.in",
+      "short": "UG / PG distance syllabus directory linking free eGyanKosh modules (B.Com, M.Com, BA, MA).",
+      "roadmap": { "title": "IGNOU Distance Degree Roadmap", "desc": "Ideal parallel degree (e.g. B.Com alongside CA/CS/CMA) with official eGyanKosh modules.", "points": ["Assignments + Term-End Exams (June & December)."] },
+      "levels": [
+        { "id": "ug", "code": "UG", "name": "UG (B.Com / BA / BCA)", "meta": "3–4 Yrs", "status": "SOON", "papers_hint": "Link official eGyanKosh blocks" },
+        { "id": "pg", "code": "PG", "name": "PG (M.Com / MA / MBA)", "meta": "2 Yrs", "status": "SOON", "papers_hint": "Link official eGyanKosh blocks" }
+      ]
+    }
+  }
+}

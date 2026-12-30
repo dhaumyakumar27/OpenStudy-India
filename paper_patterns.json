@@ -1,0 +1,173 @@
+{
+  "scheme": "ICAI New Scheme of Education & Training (2024–2027+)",
+  "levels": [
+    {
+      "id": "foundation",
+      "name": "CA Foundation",
+      "total_marks": 400,
+      "passing_rule": "40% per paper AND 50% aggregate (200/400)",
+      "papers": [
+        {
+          "code": "P1",
+          "name": "Accounting",
+          "marks": 100,
+          "style": "Descriptive",
+          "duration": "3h",
+          "neg": "None",
+          "weightage": "Sec I Theory 5–10% | Sec II Process/BRS/Inv/Dep/BoE 30–35% | Sec III Final/NPO/Incomplete 20–25% | Sec IV Partnership/LLP 15–20% | Sec V Company 15–25%"
+        },
+        {
+          "code": "P2",
+          "name": "Business Laws",
+          "marks": 100,
+          "style": "Descriptive",
+          "duration": "3h",
+          "neg": "None",
+          "weightage": "Regulatory 0–5% | Contract Act 20–30% | SOGA 15–20% | Partnership 15–20% | LLP 5–10% | Companies Act 15–20% | NI Act 10–15%"
+        },
+        {
+          "code": "P3",
+          "name": "Quantitative Aptitude",
+          "marks": 100,
+          "style": "MCQ",
+          "duration": "2h",
+          "neg": "-0.25",
+          "weightage": "Part A Maths 40m (Alg 20–30%, Finance 30–40%, P&C/Calc 30–50%) | Part B LR 20m | Part C Stats 40m (CT/Disp 45–50%, Prob/Dist 25–30%, Corr/Reg 10–15%, Index 10–15%)"
+        },
+        {
+          "code": "P4",
+          "name": "Business Economics",
+          "marks": 100,
+          "style": "MCQ",
+          "duration": "2h",
+          "neg": "-0.25",
+          "weightage": "Intro 5m | D&S 10m | Prod&Cost 10m | Markets 15m | Nat Income 15m | Cycles 5m | Public Fin 10m | Money 10m | Trade 10m | India 10m"
+        }
+      ]
+    },
+    {
+      "id": "intermediate",
+      "name": "CA Intermediate",
+      "total_marks": 600,
+      "passing_rule": "40% per paper AND 50% aggregate per group (150/300) · 30% MCQ + 70% Descriptive",
+      "papers": [
+        {
+          "code": "P1",
+          "name": "Advanced Accounting (Group I)",
+          "marks": 100,
+          "style": "30% MCQ / 70% Desc",
+          "duration": "3h",
+          "neg": "None",
+          "weightage": "AS 1–29 core, Financial Statements, Amalgamation, Reconstruction, Branches, Consolidation"
+        },
+        {
+          "code": "P2",
+          "name": "Corporate and Other Laws (Group I)",
+          "marks": 100,
+          "style": "30% MCQ / 70% Desc",
+          "duration": "3h",
+          "neg": "None",
+          "weightage": "Companies Act 2013 (70m) + LLP, General Clauses, Interpretation, FEMA (30m)"
+        },
+        {
+          "code": "P3",
+          "name": "Taxation: Income-Tax (50m) & GST (50m) (Group I)",
+          "marks": 100,
+          "style": "30% MCQ / 70% Desc",
+          "duration": "3h",
+          "neg": "None",
+          "weightage": "Sec A Income-Tax 50m (5 Heads, Deductions, TDS/TCS, Return) | Sec B GST 50m (Supply, ITC, Registration, Payment)"
+        },
+        {
+          "code": "P4",
+          "name": "Cost & Management Accounting (Group II)",
+          "marks": 100,
+          "style": "30% MCQ / 70% Desc",
+          "duration": "3h",
+          "neg": "None",
+          "weightage": "Material/Labour/OH, ABC, Job/Process/Service Costing, Standard, Marginal, Budgets"
+        },
+        {
+          "code": "P5",
+          "name": "Auditing and Ethics (Group II)",
+          "marks": 100,
+          "style": "30% MCQ / 70% Desc",
+          "duration": "3h",
+          "neg": "None",
+          "weightage": "SA 200–700 Series, Risk Assessment, Audit Evidence, Automated Environment, Bank/Gov/Entity Audit"
+        },
+        {
+          "code": "P6",
+          "name": "FM (50m) & Strategic Management (50m) (Group II)",
+          "marks": 100,
+          "style": "30% MCQ / 70% Desc",
+          "duration": "3h",
+          "neg": "None",
+          "weightage": "Sec A FM 50m (Cost of Cap, Leverage, Capital Budgeting, WC, Ratios) | Sec B SM 50m (5 Chapters)"
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "name": "CA Final",
+      "total_marks": 600,
+      "passing_rule": "40% per paper AND 50% aggregate per group (150/300) · 30% MCQ + 70% Descriptive (P6 Open Book Case Study)",
+      "papers": [
+        {
+          "code": "P1",
+          "name": "Financial Reporting (Group I)",
+          "marks": 100,
+          "style": "30% MCQ / 70% Desc",
+          "duration": "3h",
+          "neg": "None",
+          "weightage": "Full Ind AS framework, Business Combinations (Ind AS 103), CFS (Ind AS 110), Financial Instruments (Ind AS 109/32/107), Revenue (115), Leases (116)"
+        },
+        {
+          "code": "P2",
+          "name": "Advanced Financial Management (Group I)",
+          "marks": 100,
+          "style": "30% MCQ / 70% Desc",
+          "duration": "3h",
+          "neg": "None",
+          "weightage": "Derivatives, Forex, Portfolio, Valuation, Mergers & Acquisitions, Securitization, Startup Finance"
+        },
+        {
+          "code": "P3",
+          "name": "Advanced Auditing, Assurance & Ethics (Group I)",
+          "marks": 100,
+          "style": "30% MCQ / 70% Desc",
+          "duration": "3h",
+          "neg": "None",
+          "weightage": "SQC 1, SAs, SRE/SAE/SRS, Digital Audit, Bank/NBFC/PSU, Due Diligence, Forensic, ESG/BRSR, Professional Ethics"
+        },
+        {
+          "code": "P4",
+          "name": "Direct Tax Laws & International Tax (Group II)",
+          "marks": 100,
+          "style": "30% MCQ / 70% Desc",
+          "duration": "3h",
+          "neg": "None",
+          "weightage": "PGBP, MAT/AMT, Trusts, Assessment/Appeals, Transfer Pricing, DTAA, Non-Resident Tax, BEPS"
+        },
+        {
+          "code": "P5",
+          "name": "Indirect Tax Laws (Group II)",
+          "marks": 100,
+          "style": "30% MCQ / 70% Desc",
+          "duration": "3h",
+          "neg": "None",
+          "weightage": "GST Comprehensive (75–80m) + Customs & Foreign Trade Policy (20–25m)"
+        },
+        {
+          "code": "P6",
+          "name": "Integrated Business Solutions (Group II)",
+          "marks": 100,
+          "style": "Open Book Case Study",
+          "duration": "4h",
+          "neg": "None",
+          "weightage": "5 Multidisciplinary Case Studies integrating FR, AFM, Audit, DT, IDT, Law & Strategic Mgmt"
+        }
+      ]
+    }
+  ]
+}

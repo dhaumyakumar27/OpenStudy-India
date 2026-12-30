@@ -1,0 +1,226 @@
+{
+  "status": "live",
+  "fetched_at": "2026-12-30 13:53:02 IST",
+  "fetched_epoch": 1798618982,
+  "sources": [
+    "https://www.icai.org/category/announcements",
+    "https://boslive.icai.org/examination_announcement.php"
+  ],
+  "latest_schedule": {
+    "session": "May 2027",
+    "announcement_title": "Schedule of Examinations, May 2027 - (21-12-2026)",
+    "announcement_date": "21st December 2026",
+    "reference_no": "No. 13-CA (EXAM)/MAY/2027",
+    "pdf_url": "https://resource.cdn.icai.org/95537exam-may27announ.pdf",
+    "exam_dates": {
+      "final_group_1": "3rd, 5th & 7th May 2027",
+      "final_group_2": "9th, 11th & 13th May 2027",
+      "inter_group_1": "4th, 6th & 8th May 2027",
+      "inter_group_2": "10th, 12th & 14th May 2027",
+      "foundation": "15th, 18th, 21st & 23rd May 2027"
+    },
+    "form_window": {
+      "start": "3rd March 2027",
+      "last_without_late_fee": "16th March 2027",
+      "last_with_late_fee": "19th March 2027",
+      "late_fee": "₹ 600/- or US $ 10",
+      "correction_window": "20th March 2027 to 22nd March 2027"
+    },
+    "timings": [
+      {
+        "level": "Foundation (P1 & P2)",
+        "time": "2:00 PM – 5:00 PM IST",
+        "duration": "3h",
+        "reading_time": "1:45 PM – 2:00 PM (15 min)"
+      },
+      {
+        "level": "Foundation (P3 & P4 — MCQ)",
+        "time": "2:00 PM – 4:00 PM IST",
+        "duration": "2h",
+        "reading_time": "None"
+      },
+      {
+        "level": "Intermediate (All Papers)",
+        "time": "2:00 PM – 5:00 PM IST",
+        "duration": "3h",
+        "reading_time": "1:45 PM – 2:00 PM (15 min)"
+      },
+      {
+        "level": "Final (P1 – P5)",
+        "time": "2:00 PM – 5:00 PM IST",
+        "duration": "3h",
+        "reading_time": "1:45 PM – 2:00 PM (15 min)"
+      },
+      {
+        "level": "Final (P6 — IBS Open Book)",
+        "time": "2:00 PM – 6:00 PM IST",
+        "duration": "4h",
+        "reading_time": "1:45 PM – 2:00 PM (15 min)"
+      }
+    ],
+    "exam_fees_india": {
+      "foundation": "₹1500",
+      "intermediate_single": "₹1500",
+      "intermediate_both": "₹2700",
+      "final_single": "₹1800",
+      "final_both": "₹3300"
+    },
+    "medium": "English or Hindi (selected in exam form on eservices.icai.org)"
+  },
+  "steps": [
+    {
+      "step": "1. Course Registration (SSP)",
+      "when": "Before study-period cutoff (Foundation: 4 months prior; Inter: 8 months prior; Final: after passing both Inter groups + 2-yr articleship eligibility)",
+      "portal": "https://eservices.icai.org",
+      "action": "Create profile on ICAI Self Service Portal (SSP), upload marksheets/photo/signature, pay registration fee, download registration letter."
+    },
+    {
+      "step": "2. Order Free Books (CDS)",
+      "when": "Immediately after SSP registration approval (email coupon arrives automatically)",
+      "portal": "https://icai-cds.org",
+      "action": "Redeem student coupon on Centralized Distribution System (CDS) for free printed ICAI study modules; PDFs are always free in this workspace."
+    },
+    {
+      "step": "3. Submit Online Exam Form",
+      "when": "3rd March 2027 to 16th March 2027 (late fee until 19th March 2027)",
+      "portal": "https://eservices.icai.org",
+      "action": "Log in to SSP → Exam Functions → Fill exam form, pick city & medium (English/Hindi), pay exam fee via UPI/card/netbanking, save PDF acknowledgement."
+    },
+    {
+      "step": "4. Correction Window (If Needed)",
+      "when": "20th March 2027 to 22nd March 2027",
+      "portal": "https://eservices.icai.org",
+      "action": "Change exam city, centre, medium, or group(s) once if needed — do not miss this 3-day window."
+    },
+    {
+      "step": "5. Write MTP Series I & II + Solve RTP/PYQs",
+      "when": "Usually 4–8 weeks before exam month (live BoS schedule linked below)",
+      "portal": "https://boslive.icai.org/education_content.php?p=Mock%20Test%20Papers",
+      "action": "Attempt both ICAI Mock Test Paper series under real 2:00 PM timing (15-min reading time from 1:45 PM for descriptive papers)."
+    },
+    {
+      "step": "6. Download Admit Card & Check Centre",
+      "when": "Usually ~14 days before the first exam paper",
+      "portal": "https://eservices.icai.org",
+      "action": "Download Admit Card from SSP, verify roll number, photo, signature, paper dates & centre address; carry printed copy + valid photo ID."
+    },
+    {
+      "step": "7. Appear for Exams & Track Results",
+      "when": "Results usually declare ~45–60 days after the last exam",
+      "portal": "https://icai.nic.in",
+      "action": "Check results on icai.nic.in with Roll No. + Registration No. (SRN). Re-check passing rule: 40% per paper AND 50% aggregate."
+    }
+  ],
+  "icai_announcements": [
+    {
+      "title": "Schedule of Examinations, May 2027 - (21-12-2026)",
+      "url": "https://resource.cdn.icai.org/95537exam-may27announ.pdf",
+      "date": "21-12-2026",
+      "source": "icai.org"
+    },
+    {
+      "title": "Post Qualification Examination schedule on Diploma on Management and Business Finance (DMBF) - February 2027. - (09-12-2026)",
+      "url": "https://resource.cdn.icai.org/95399exam-aps6929-dmbf-feb2026.pdf",
+      "date": "09-12-2026",
+      "source": "icai.org"
+    },
+    {
+      "title": "Success at CA Exam BoS - Virtual Sessions for students appearing in CA Foundation January 2027 Examination. - (08-12-2026)",
+      "url": "https://resource.cdn.icai.org/95380bosa-aps6914.pdf",
+      "date": "08-12-2026",
+      "source": "icai.org"
+    },
+    {
+      "title": "Success at CA. Exam - Virtual Sessions for students appearing in CA Intermediate for January 2027 Examinations starting from 15th December, 2026. - (30-11-2026)",
+      "url": "https://resource.cdn.icai.org/95269bosa-aps6814.pdf",
+      "date": "30-11-2026",
+      "source": "icai.org"
+    },
+    {
+      "title": "Observations of the candidates on the question papers of November 2026 Final Examination. - (02-11-2026)",
+      "url": "https://www.icai.org/post/final-exam-observation-02112026",
+      "date": "02-11-2026",
+      "source": "icai.org"
+    },
+    {
+      "title": "Mock Test Papers Series - I & II for Students appearing in CA Foundation January 2027 Examination. - (21-10-2026)",
+      "url": "https://resource.cdn.icai.org/94674bos-aps6572.pdf",
+      "date": "21-10-2026",
+      "source": "icai.org"
+    },
+    {
+      "title": "Results of the Chartered Accountants Intermediate Examination held in September 2026 is likely to be declared by the evening of 22nd October 2026 - (14-10-2026)",
+      "url": "https://www.icai.org/post/exam141026r",
+      "date": "14-10-2026",
+      "source": "icai.org"
+    },
+    {
+      "title": "Mock Test Papers Series - I & Series II for students appearing in CA Intermediate for January 2027 Examinations. - (14-10-2026)",
+      "url": "https://resource.cdn.icai.org/94616bos-sp6524-mtp-jan2027.pdf",
+      "date": "14-10-2026",
+      "source": "icai.org"
+    }
+  ],
+  "bos_announcements": [
+    {
+      "title": "Schedule of Intermediate & Foundation Examinations, January 2027. - (23-09-2026)",
+      "url": "https://boslive.icai.org/announcement_details.php?id=608",
+      "date": "23-09-2026",
+      "source": "boslive.icai.org"
+    },
+    {
+      "title": "Important Announcements for declaration of CA Final May 2026 Exam results. - (15-06-2026)",
+      "url": "https://boslive.icai.org/announcement_details.php?id=594",
+      "date": "15-06-2026",
+      "source": "boslive.icai.org"
+    },
+    {
+      "title": "Important Announcement (CA Exams, September & November 2026) - (02-05-2026)",
+      "url": "https://boslive.icai.org/announcement_details.php?id=584",
+      "date": "02-05-2026",
+      "source": "boslive.icai.org"
+    },
+    {
+      "title": "Re-Scheduling of Chartered Accountants' Intermediate Examination, Scheduled from 3rd May 2026 across India and Abroad. - (06-04-2026)",
+      "url": "https://boslive.icai.org/announcement_details.php?id=581",
+      "date": "06-04-2026",
+      "source": "boslive.icai.org"
+    },
+    {
+      "title": "Chartered Accountants Final Examination to be held twice a year from May 2026 Examination onwards – (06-04-2026)",
+      "url": "https://boslive.icai.org/announcement_details.php?id=582",
+      "date": "06-04-2026",
+      "source": "boslive.icai.org"
+    },
+    {
+      "title": "Results of the Chartered Accountants Intermediate and Foundation Examination held in January 2026 declared. - (08-03-2026)",
+      "url": "https://boslive.icai.org/announcement_details.php?id=577",
+      "date": "08-03-2026",
+      "source": "boslive.icai.org"
+    },
+    {
+      "title": "Result declaration of Intermediate and Foundation Examinations held in the month of January 2026. - (02-03-2026)",
+      "url": "https://boslive.icai.org/announcement_details.php?id=574",
+      "date": "02-03-2026",
+      "source": "boslive.icai.org"
+    },
+    {
+      "title": "Result of the Chartered Accountants Final Examination held in January 2026 declared. - (01-03-2026)",
+      "url": "https://boslive.icai.org/announcement_details.php?id=573",
+      "date": "01-03-2026",
+      "source": "boslive.icai.org"
+    },
+    {
+      "title": "Result of the Chartered Accountants Final Examination held in January 2026 is likely to be declared by the evening of 1st March 2026. - (26-02-2026)",
+      "url": "https://boslive.icai.org/announcement_details.php?id=572",
+      "date": "26-02-2026",
+      "source": "boslive.icai.org"
+    },
+    {
+      "title": "Examinations - May 2026",
+      "url": "https://boslive.icai.org/announcement_details.php?id=570",
+      "date": "",
+      "source": "boslive.icai.org"
+    }
+  ]
+}

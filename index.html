@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>OpenStudy India — Free Structured Exam &amp; Curriculum Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" media="print" onload="this.media='all'">
+</head>
+
+<body class="theme-light no-grid">
+  <!-- ================= TOP SLIM BAR (Shared Across Home, Exam & Study Views) ================= -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <button type="button" class="brand-dot-btn" id="btn-go-home" title="Go to Platform Home (All Exams)" aria-label="Home">
+        <span class="status-dot-orange" aria-hidden="true"></span>
+      </button>
+      <span class="crumb-line" id="crumb-line">
+        <strong id="crumb-paper">OPENSTUDY</strong>
+        <span class="crumb-mid">·</span>
+        <strong id="crumb-chapter">Home</strong>
+        <span class="crumb-mid">›</span>
+        <strong id="crumb-unit">All Exams</strong>
+      </span>
+      <span class="saved-badge" id="saved-badge">[SAVED LOCAL]</span>
+    </div>
+
+    <div class="topbar-tools" role="toolbar" aria-label="Workspace Tools">
+      <!-- 1. Tree sidebar toggle -->
+      <button type="button" class="tool-btn is-active" id="btn-tool-tree" title="Toggle Directory Tree (Ctrl+B)" aria-label="Toggle Directory Tree">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 6h16M4 12h10M4 18h14M18 11v8"></path>
+        </svg>
+      </button>
+      <!-- 2. Split PDF + HTML toggle -->
+      <button type="button" class="tool-btn" id="btn-tool-split" title="Toggle Split View (HTML + PDF)" aria-label="Toggle Split View">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M12 4v16"></path>
+        </svg>
+      </button>
+      <!-- 3. Search -->
+      <button type="button" class="tool-btn" id="btn-tool-search" title="Search Title, Code, Section, AS/SA (Ctrl+K)" aria-label="Search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+        </svg>
+      </button>
+      <!-- 4. Add personal note -->
+      <button type="button" class="tool-btn" id="btn-tool-note" title="Add Personal Note for Unit" aria-label="Add Personal Note">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+      </button>
+      <!-- 5. Theme toggle -->
+      <button type="button" class="tool-btn" id="btn-tool-theme" title="Toggle Dark / Light Mode" aria-label="Toggle Theme">
+        <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none;">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+      </button>
+      <!-- 6. Blueprint Grid toggle -->
+      <button type="button" class="tool-btn" id="btn-tool-grid" title="Toggle Blueprint Grid" aria-label="Toggle Grid">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18M15 3v18"></path>
+        </svg>
+      </button>
+      <!-- 7. PDF / Docs toggle -->
+      <button type="button" class="tool-btn" id="btn-tool-pdf" title="Toggle Original ICAI PDF View" aria-label="PDF View">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <path d="M14 2v6h6M12 18v-6M9 15h6"></path>
+        </svg>
+      </button>
+      <!-- 8. Download HTML note -->
+      <button type="button" class="tool-btn" id="btn-tool-download" title="Download Clean HTML Note" aria-label="Download HTML">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path>
+        </svg>
+      </button>
+      <!-- 9. Store / Patterns / Account -->
+      <button type="button" class="tool-btn" id="btn-tool-menu" title="Store, Paper Patterns, Study Guide &amp; Sign In" aria-label="Store &amp; Account">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= VIEW 1: PLATFORM HOME & STUDENT DASHBOARD ================= -->
+  <main class="page-scroll" id="home-view"></main>
+
+  <!-- ================= VIEW 2: DEDICATED EXAM SELECTION PAGE (RMP + LEVELS/CLASSES/STREAMS) ================= -->
+  <main class="page-scroll" id="exam-view" hidden></main>
+
+  <!-- ================= VIEW 3: FOCUSED STUDY WORKSPACE (NO RMP/FND/INT/FIN BAR!) ================= -->
+  <div class="workspace-shell" id="workspace-shell" hidden>
+    <!-- LEFT DIRECTORY TREE PANEL -->
+    <aside class="tree-panel" id="tree-panel" aria-label="Directory Tree">
+      <div class="study-back-row">
+        <button type="button" class="back-chip" id="btn-back-to-exam" title="Back to Exam Selection (Levels &amp; Roadmap)">← <span id="study-back-exam">CA</span></button>
+        <span class="study-level-tag" id="study-level-tag">FOUNDATION</span>
+      </div>
+
+      <div class="paper-row" id="paper-row" role="tablist" aria-label="Papers"></div>
+
+      <div class="filter-row" role="tablist" aria-label="Status Filter">
+        <button type="button" class="flt-pill is-active" data-filter="ALL">ALL</button>
+        <button type="button" class="flt-pill" data-filter="READ"><span class="dot dot-read"></span>READ</button>
+        <button type="button" class="flt-pill" data-filter="IMP"><span class="dot dot-imp"></span>IMP</button>
+        <button type="button" class="flt-pill" data-filter="BOTH"><span class="dot dot-both"></span>BOTH</button>
+      </div>
+
+      <div class="tree-scroll" id="tree-scroll"></div>
+    </aside>
+
+    <!-- RIGHT SIMPLE HTML CONTENT PANEL -->
+    <main class="reader-panel" id="reader-panel">
+      <div class="reader-subbar" id="reader-subbar">
+        <div class="subbar-tabs">
+          <button type="button" class="sub-tab is-active" data-rtab="textbook">Textbook</button>
+          <button type="button" class="sub-tab" data-rtab="notes">Parsed MD</button>
+          <button type="button" class="sub-tab" data-rtab="concise" id="tab-concise" hidden>Concise</button>
+          <button type="button" class="sub-tab" data-rtab="raw">Raw MD</button>
+          <button type="button" class="sub-tab" data-rtab="pdf">Official PDF</button>
+          <button type="button" class="sub-tab" data-rtab="split">Split</button>
+          <button type="button" class="sub-tab" data-rtab="patterns">Paper Pattern</button>
+          <button type="button" class="sub-tab" data-rtab="guide">Study Guide</button>
+          <button type="button" class="sub-tab" data-rtab="store">Store</button>
+        </div>
+        <div class="subbar-right">
+          <button type="button" class="cache-pill" id="btn-cache-toggle" title="Inspect active LRU cache &amp; HTTP Range stats">CACHE 0/12</button>
+          <div class="subbar-status" id="subbar-status"></div>
+        </div>
+      </div>
+
+      <div class="cache-drawer" id="cache-drawer" hidden></div>
+
+      <div class="reader-content" id="reader-content"></div>
+    </main>
+  </div>
+
+  <!-- ================= SEARCH OVERLAY (Ctrl+K) ================= -->
+  <div class="overlay-backdrop" id="search-overlay" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search CA Notes">
+      <div class="search-head">
+        <input type="text" id="search-input" placeholder="Search title, P1C1U2, Section 138, Ind AS 115, SA 200, case..." autocomplete="off">
+        <button type="button" class="mini-close" id="btn-search-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- ================= PERSONAL NOTE MODAL (+) ================= -->
+  <div class="overlay-backdrop" id="note-overlay" hidden>
+    <div class="note-dialog" role="dialog" aria-modal="true" aria-label="Personal Unit Note">
+      <div class="dialog-title-row">
+        <strong id="note-dialog-title">Personal Note</strong>
+        <button type="button" class="mini-close" id="btn-note-close" aria-label="Close">&times;</button>
+      </div>
+      <textarea id="note-textarea" rows="8" placeholder="Write crisp 1-paragraph reminder, formula shortcut, or exam trap for this unit (saved locally)..."></textarea>
+      <div class="dialog-actions">
+        <button type="button" class="btn-outline" id="btn-note-clear">Clear</button>
+        <button type="button" class="btn-solid" id="btn-note-save">Save Local</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= AUTH MODAL ================= -->
+  <div class="overlay-backdrop" id="auth-overlay" hidden>
+    <div class="note-dialog" role="dialog" aria-modal="true" aria-label="Sign In">
+      <div class="dialog-title-row">
+        <strong>Sign In (Optional)</strong>
+        <button type="button" class="mini-close" id="btn-auth-close" aria-label="Close">&times;</button>
+      </div>
+      <p class="dialog-muted">Study notes, filters, and official PDF jumps work 100% locally without signing in. Sign in to sync purchases via Supabase.</p>
+      <div class="auth-msg" id="auth-msg" hidden></div>
+      <form id="auth-form" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+        <input type="email" id="auth-email" class="mono-input" placeholder="you@domain.com" required>
+        <input type="password" id="auth-password" class="mono-input" placeholder="Password (min 6 chars)" minlength="6" required>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="submit" class="btn-solid">Sign in</button>
+          <button type="button" class="btn-outline" id="btn-auth-signup">Sign up</button>
+        </div>
+      </form>
+      <button type="button" class="btn-outline" id="btn-auth-google" style="width:100%;margin-top:8px;">Continue with Google</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="data/exams_catalog.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="script.js"></script>
+</body>
+
+</html>

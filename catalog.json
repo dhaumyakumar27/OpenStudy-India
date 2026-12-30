@@ -1,0 +1,113 @@
+{
+  "brand": "CAForge",
+  "currency": "INR",
+  "note": "Original non-repetitive HTML/Markdown study notes, trap checklists & interactive PDF page guides. Official ICAI PDFs are linked free from resource.cdn.icai.org (not sold).",
+  "products": [
+    {
+      "id": "fnd-p1-sample",
+      "level": "foundation",
+      "paper": "Paper 1: Accounting",
+      "title": "Free Sample: P1B01 Accounting Foundations (Concise HTML/MD)",
+      "price_inr": 0,
+      "original_price_inr": 0,
+      "status": "LIVE",
+      "badge": "Free Sample",
+      "format": "Concise HTML + Audio-First MD",
+      "highlights": [
+        "One crisp 1-paragraph explanation per concept (zero fluff)",
+        "Clean comparison tables + [TRAP] callouts + KaTeX math",
+        "Exact [P1C1U# p.X] citations to May 2027 ICAI PDF"
+      ],
+      "download_key": "free/p1b01_sample.md"
+    },
+    {
+      "id": "fnd-p1-master",
+      "level": "foundation",
+      "paper": "Paper 1: Accounting",
+      "title": "Foundation Paper 1 — Complete Concise Accounting Pack",
+      "price_inr": 299,
+      "original_price_inr": 799,
+      "status": "LIVE",
+      "badge": "Live · 100% PYQ Verified",
+      "format": "21 Concise .md / Clean HTML Notes + 8 PYQ Audit",
+      "stats": {
+        "batches": 21,
+        "units": 35,
+        "nodes": 243,
+        "tables": 74,
+        "equations": 53,
+        "traps": 123
+      },
+      "highlights": [
+        "35/35 official May 2027 ICAI units covered (0 missed)",
+        "Verified against all 8 official Paper 1 PYQs (2024–2026)",
+        "74 comparison tables, 53 KaTeX equations, 123 [TRAP] tags",
+        "Audio-first linear Markdown ready for TTS screenless study"
+      ],
+      "download_key": "paid/fnd-p1-master.zip"
+    },
+    {
+      "id": "fnd-all-pass",
+      "level": "foundation",
+      "paper": "All 4 Papers",
+      "title": "CA Foundation Complete 4-Paper Concise Notes Pass (P1–P4)",
+      "price_inr": 799,
+      "original_price_inr": 2499,
+      "status": "PREORDER",
+      "badge": "Best Value · All 4 Papers",
+      "format": "4 Paper Clean HTML/MD Packs + PYQ Audits",
+      "stats": {
+        "units": 101,
+        "pages": 3266
+      },
+      "highlights": [
+        "Paper 1 Accounting LIVE now + instant access to P2/P3/P4 on release",
+        "Official section-wise weightage & -0.25 MCQ trap tags",
+        "Free lifetime May 2027+ syllabus updates"
+      ],
+      "download_key": "paid/fnd-all-pass.zip"
+    },
+    {
+      "id": "int-all-pass",
+      "level": "intermediate",
+      "paper": "Groups I & II (6 Papers)",
+      "title": "CA Intermediate Concise HTML/MD Packs (Group I + II)",
+      "price_inr": 1499,
+      "original_price_inr": 3999,
+      "status": "COMING_SOON",
+      "badge": "PDF Library Live",
+      "format": "6 Paper Clean HTML/MD Packs + AS/Tax/Audit Case Guides",
+      "stats": {
+        "units": 126,
+        "pages": 7980
+      },
+      "highlights": [
+        "All official May 2027 ICAI Intermediate PDFs indexed free in Library",
+        "AS, Corporate Law, Income-Tax, GST, Costing, Audit & FM/SM notes",
+        "Instant chapter/section jump directly into PDF page"
+      ],
+      "download_key": "paid/int-all-pass.zip"
+    },
+    {
+      "id": "fin-all-pass",
+      "level": "final",
+      "paper": "Groups I & II (6 Papers)",
+      "title": "CA Final Concise HTML/MD Packs (FR, AFM, Audit, DT, IDT, IBS)",
+      "price_inr": 2499,
+      "original_price_inr": 5999,
+      "status": "COMING_SOON",
+      "badge": "PDF Library Live",
+      "format": "6 Paper Clean HTML/MD Packs + Ind AS / SA / DT / IDT Guides",
+      "stats": {
+        "units": 144,
+        "pages": 9307
+      },
+      "highlights": [
+        "All official ICAI Final PDFs indexed free in Library",
+        "Ind AS, AFM derivatives/forex, SA 200-700, DT/IDT & IBS case notes",
+        "Lifetime amendment packs for May/Nov attempts"
+      ],
+      "download_key": "paid/fin-all-pass.zip"
+    }
+  ]
+}

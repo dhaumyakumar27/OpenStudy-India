@@ -1,0 +1,41 @@
+{
+  "core_method": [
+    {
+      "step": "1. Open the Library Parser",
+      "detail": "Search any chapter title, P!C@U#-$, Section number, AS/Ind AS, SA, or Case Law to jump straight to that exact page inside the official ICAI PDF."
+    },
+    {
+      "step": "2. Read the Concise HTML Notes",
+      "detail": "Each concept gets one crisp, non-repetitive paragraph plus structured tables and KaTeX equations — switch to Split view anytime to verify side-by-side against the official PDF."
+    },
+    {
+      "step": "3. Active Trap & Exception Drill",
+      "detail": "Review every red [TRAP] and orange [EXCEPTION] node first — these carry the highest ROI across both Descriptive T/F and -0.25 MCQ papers."
+    },
+    {
+      "step": "4. Audio-First Revision (TTS)",
+      "detail": "Load the companion .refined.md into any TTS reader (or Arch Linux `shell`) — every complex equation includes a plain-English [AUDIO] readout."
+    },
+    {
+      "step": "5. Timed PYQ Simulation",
+      "detail": "Solve official ICAI PYQs under strict exam timing (3h Descriptive / 2h MCQ), checking working notes, narrations, and statutory citations."
+    }
+  ],
+  "level_roadmaps": [
+    {
+      "level": "Foundation",
+      "hours": "456h focused",
+      "order": "P1 Foundations/Process/Final/Partners/Companies → P2 Contract/SOGA/Entities/NI → P3 LR Sprint (20m!) + TVM + Stats CT/Disp → P4 Micro Moats + Nat Income + Money + India"
+    },
+    {
+      "level": "Intermediate",
+      "hours": "750–900h focused",
+      "order": "Group I: Adv Accounting (AS daily!) + Laws + Tax (Income-Tax & GST parallel) → Group II: Costing + Audit (SA flowcharts) + FM/SM"
+    },
+    {
+      "level": "Final",
+      "hours": "900–1,200h focused",
+      "order": "Group I: FR (Ind AS 103/109/110/115/116) + AFM (Forex/Derivatives/Valuation) + Audit/Ethics → Group II: DT + IDT + P6 Integrated Open-Book Case drills"
+    }
+  ]
+}

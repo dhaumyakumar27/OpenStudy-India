@@ -1,0 +1,197 @@
+{
+  "title": "Zero to CA Final — Complete ICAI New Scheme Roadmap",
+  "subtitle": "Everything a brand-new candidate needs to understand, register, study, practice, and clear CA without watching another guide.",
+  "chapters": [
+    {
+      "id": "rmp-c1",
+      "label": "01 · Start Here (Zero → CA)",
+      "units": [
+        {
+          "id": "rmp-what-is-ca",
+          "label": "What is CA & ICAI?",
+          "summary": "A Chartered Accountant (CA) is India's statutory expert in accounting, audit, taxation, corporate law, and finance — licensed solely by ICAI (Institute of Chartered Accountants of India), a statutory body created under the CA Act, 1949. Unlike college degrees, CA has no fixed classroom seat limit: you register directly with ICAI, self-study official modules, complete 2 years of practical training under a practicing CA, and clear 3 exam stages (Foundation → Intermediate → Final)."
+        },
+        {
+          "id": "rmp-timeline",
+          "label": "Full Timeline (10th vs Direct Entry)",
+          "summary": "There are exactly two official entry routes into CA under the New Scheme (effective July 2023 / 2024–2027+). Minimum realistic duration from Class 12 is ~4.5 years (Foundation route) or ~3–3.5 years (Direct Entry after graduation)."
+        },
+        {
+          "id": "rmp-fees",
+          "label": "Total Cost & Fees Snapshot",
+          "summary": "Official ICAI fees are remarkably affordable compared to private degrees. Study material PDFs are free, and your first set of printed books is free via ICAI CDS coupon upon registration. Fees below reflect India centres under the New Scheme (always re-verify exact live exam fee notices on eservices.icai.org before paying)."
+        }
+      ]
+    },
+    {
+      "id": "rmp-c2",
+      "label": "02 · Live Exam Dates & Steps",
+      "units": [
+        {
+          "id": "rmp-live-dates",
+          "label": "Upcoming Exam Dates (Live ICAI)",
+          "summary": "This section pulls live directly from icai.org/category/announcements and boslive.icai.org via CA/scripts/fetch_icai_live_dates.py the moment you open RMP."
+        },
+        {
+          "id": "rmp-exam-steps",
+          "label": "7 Steps: Registration to Result",
+          "summary": "Follow these exact 7 sequential steps on official ICAI portals so you never miss a cutoff, late-fee deadline, correction window, or admit card."
+        }
+      ]
+    },
+    {
+      "id": "rmp-c3",
+      "label": "03 · Stage 1: Foundation (FND)",
+      "units": [
+        {
+          "id": "rmp-fnd-elig",
+          "label": "Eligibility, Cutoffs & Passing Rules",
+          "summary": "You can register after appearing/passing Class 10, and appear in the Foundation exam after appearing in Class 12 board exams (must complete 4 months of study period before the exam month). Foundation runs THREE times a year (January, May, September). Passing rule: minimum 40% in each paper AND 50% aggregate (200/400) in a single sitting. Registration validity: 4 years."
+        },
+        {
+          "id": "rmp-fnd-pattern",
+          "label": "4 Papers Pattern & Weightage",
+          "summary": "Papers 1 & 2 are 3-hour Descriptive papers (with 15-minute advance reading time 1:45–2:00 PM IST, no negative marking). Papers 3 & 4 are 2-hour OMR/MCQ papers (no reading time, -0.25 negative marking for every wrong answer — guessing randomly hurts net score)."
+        },
+        {
+          "id": "rmp-fnd-strategy",
+          "label": "Study Order, Mocks & Trap Rules",
+          "summary": "Start with P1 Accounting (biggest syllabus + conceptual backbone for Inter/Final) and P2 Business Laws (writing-practice heavy) in parallel, then layer P3 Quantitative Aptitude (grab the 20 free LR marks first, then TVM + Stats CT/Disp) and P4 Business Economics (high-scoring MCQ concepts). Never skip writing 2 full timed mocks per paper."
+        }
+      ]
+    },
+    {
+      "id": "rmp-c4",
+      "label": "04 · Stage 2: Intermediate (INT)",
+      "units": [
+        {
+          "id": "rmp-int-elig",
+          "label": "Entry Routes (Foundation vs Direct)",
+          "summary": "Two routes enter Intermediate: (1) Foundation Route — pass CA Foundation; (2) Direct Entry Route — skip Foundation completely if you are a Commerce graduate/PG with 55%+, Non-Commerce graduate/PG with 60%+, or passed CS/CMA Intermediate. Registration requires an 8-month study period before appearing. Intermediate runs THREE times a year (January, May, September) with 2 Groups of 3 papers each."
+        },
+        {
+          "id": "rmp-int-pattern",
+          "label": "6 Papers (Group I & II) Pattern",
+          "summary": "Every Intermediate paper is 100 marks (3 hours, 15-min advance reading time) with 30% case-based MCQs + 70% Descriptive questions (no negative marking on MCQs). Passing rule: 40% per paper AND 50% aggregate per group (150/300). Scoring 60%+ in a paper gives Exemption for the next 3 attempts (or permanently until cleared under New Scheme rules — verify latest notification on icai.org)."
+        },
+        {
+          "id": "rmp-int-icitss",
+          "label": "ICITSS (Before Articleship)",
+          "summary": "Before starting your 2-year practical training (articleship), you must pass BOTH groups of CA Intermediate AND complete ICITSS — a 4-week mandatory training split into 2 weeks Information Technology (IT) + 2 weeks Orientation Course (OC) conducted by ICAI branches. Book batches early via icaionlineregistration.org because seats fill weeks in advance."
+        }
+      ]
+    },
+    {
+      "id": "rmp-c5",
+      "label": "05 · Articleship & SPOM",
+      "units": [
+        {
+          "id": "rmp-articleship",
+          "label": "2-Year Practical Training & Leave",
+          "summary": "Under the New Scheme, articleship is reduced from 3 years to 2 continuous years under a practicing CA (submit Form 102 + Form 103 via SSP within 30 days of joining). Total permissible leave is 12 days per year (24 days across 2 years) — excess leave extends your training period. Industrial training is allowed in the final 9–12 months of articleship with approved companies."
+        },
+        {
+          "id": "rmp-spom",
+          "label": "SPOM Sets A–D (50% Pass)",
+          "summary": "Self-Paced Online Modules (SPOM) are 4 online video + CBT exam subjects completed during/after Intermediate: Set A (Corporate & Economic Laws — compulsory, 40 hrs), Set B (Strategic Cost & Performance Mgmt — compulsory, 40 hrs), Set C (1 Elective from 10 — 20 hrs), Set D (1 Multidisciplinary from 4 — 20 hrs). You must score 50%+ in each online test before appearing in CA Final."
+        },
+        {
+          "id": "rmp-aicitss",
+          "label": "AICITSS (Adv ITT & MCS)",
+          "summary": "After completing articleship (and before sitting for CA Final), complete Advanced ICITSS (4 weeks: 2 weeks Advanced IT + 2 weeks Management & Communication Skills). Pass the Advanced IT CBT test conducted by ICAI."
+        }
+      ]
+    },
+    {
+      "id": "rmp-c6",
+      "label": "06 · Stage 3: Final (FIN)",
+      "units": [
+        {
+          "id": "rmp-fin-elig",
+          "label": "Eligibility, Attempts & Registration",
+          "summary": "Important policy update: from May 2026 onwards, ICAI reverted CA Final to TWICE a year (May and November — no January Final attempt). You must have passed both Inter groups, completed 2-year articleship (+6-month study period after articleship completion before the exam), cleared all 4 SPOM sets (A–D), and completed AICITSS. Final registration is valid for 10 years."
+        },
+        {
+          "id": "rmp-fin-pattern",
+          "label": "Papers 1–6 (incl. Open-Book IBS)",
+          "summary": "Papers 1–5 are 3 hours (30% MCQ + 70% Descriptive). Paper 6 — Integrated Business Solutions (IBS) — is a 4-hour Open-Book multidisciplinary case-study paper integrating FR, AFM, Audit, DT, IDT, Law, and SM (that is why there are no separate Paper 6 study-material PDFs). Passing rule: 40% per paper AND 50% aggregate per group (150/300)."
+        },
+        {
+          "id": "rmp-membership",
+          "label": "Becoming an ACA / FCA Member",
+          "summary": "Once you pass both groups of CA Final, apply for ICAI Membership (Form 2) via SSP to receive your Membership Number and the title ACA (Associate Chartered Accountant). After 5 years of continuous practice, you can apply for FCA (Fellow Chartered Accountant). You can practice independently (with CoP) or join audit, Big 4, finance, PE/VC, or founder roles."
+        }
+      ]
+    },
+    {
+      "id": "rmp-c7",
+      "label": "07 · How to Study (Zero Fluff)",
+      "units": [
+        {
+          "id": "rmp-study-loop",
+          "label": "5-Step Loop for This Website",
+          "summary": "This workspace eliminates duplicate PDF clutter and keeps your last 12 opened units warm in memory (0 ms switch) and 40 units in IndexedDB across reloads. Use this exact 5-step loop for every single chapter."
+        },
+        {
+          "id": "rmp-mtp-rtp-pyq",
+          "label": "MTP / RTP / PYQ & Revision Cycle",
+          "summary": "Never read a module 5 times passively. Do 1 crisp conceptual pass (read each idea once), 1 active illustration/question pass, then switch immediately to official ICAI RTPs (Revision Test Papers), MTPs (Series I & II under strict 2:00 PM timer), and PYQs (Past Year Questions). In descriptive papers, presentation, working notes, section numbers, and AS/Ind AS/SA citations win extra step-marks."
+        },
+        {
+          "id": "rmp-audio-tips",
+          "label": "Low-Screen / Audio-First Study Tips",
+          "summary": "Every unit inside this workspace renders as clean linear semantic HTML with proper headings and tables — ready for browser Read Aloud, Orca/TTS screen readers, or Arch Linux `shell`. Switch to Dark Mode in the top bar (circle icon #5) for lower glare, use `Alt`/search (`Ctrl+K`) to jump straight by code (`P2C3U4`), and treat theory units as spoken revision loops."
+        }
+      ]
+    },
+    {
+      "id": "rmp-c8",
+      "label": "08 · Official Portals & Checklist",
+      "units": [
+        {
+          "id": "rmp-portals",
+          "label": "All Official ICAI Portals",
+          "summary": "Bookmark only official ICAI domains — avoid unofficial rumour channels for exam dates, fees, or amendments."
+        },
+        {
+          "id": "rmp-checklist",
+          "label": "First-Day Candidate Checklist",
+          "summary": "Tick off these steps mentally (or click READ dots in the left tree to track progress locally in your browser) and then click FND, INT, or FIN to start studying immediately."
+        }
+      ]
+    }
+  ],
+  "timelines": [
+    { "route": "Foundation Route (After 12th)", "step": "Reg after 10th/12th → 4 mo study → Clear FND → Register INT → 8 mo study → Clear Both Groups INT → ICITSS (4 wks) → 2-Yr Articleship + SPOM (A–D) → AICITSS (4 wks) + 6 mo study → Clear Both Groups FIN → ACA Member", "duration": "~4.5 years" },
+    { "route": "Direct Entry (Graduates / CS / CMA)", "step": "Grad (55% Com / 60% Non-Com) or CS/CMA Inter → Register INT Directly → 8 mo study → Clear Both Groups INT → ICITSS (4 wks) → 2-Yr Articleship + SPOM (A–D) → AICITSS (4 wks) + 6 mo study → Clear Both Groups FIN → ACA Member", "duration": "~3–3.5 years" }
+  ],
+  "fees_table": [
+    { "item": "CA Foundation Registration (India)", "amount": "₹9,000", "note": "Valid 4 years; includes CDS coupon for free printed books" },
+    { "item": "CA Foundation Exam Fee (per attempt)", "amount": "₹1,500", "note": "+₹600 late fee if missed normal window" },
+    { "item": "CA Intermediate Registration (Both Groups)", "amount": "₹18,000", "note": "Includes CDS books; valid 5 years" },
+    { "item": "CA Intermediate Exam Fee", "amount": "₹1,500 / ₹2,700", "note": "Single Group / Both Groups (India)" },
+    { "item": "ICITSS (IT + Orientation, 4 weeks)", "amount": "~₹13,500 total", "note": "IT (~₹6,500) + OC (~₹7,000); check branch fee on portal" },
+    { "item": "Articleship Registration (Forms 102/103)", "amount": "₹2,000", "note": "Stipend paid monthly by principal firm" },
+    { "item": "CA Final Registration (Both Groups)", "amount": "₹22,000", "note": "Valid 10 years; renewable every 10 years (₹500)" },
+    { "item": "SPOM Sets A–D", "amount": "Included / Exam fee per attempt", "note": "Verify current exam fee on SPOM portal" },
+    { "item": "AICITSS (Adv IT + MCS, 4 weeks)", "amount": "~₹14,500 total", "note": "Adv IT (~₹7,500) + MCS (~₹7,000)" },
+    { "item": "CA Final Exam Fee", "amount": "₹1,800 / ₹3,300", "note": "Single Group / Both Groups (India)" }
+  ],
+  "portals": [
+    { "name": "ICAI Main Website & Announcements", "url": "https://www.icai.org/category/announcements", "use": "Official exam dates, postponements, policy notices" },
+    { "name": "Self Service Portal (SSP)", "url": "https://eservices.icai.org", "use": "Course registration, exam forms, articleship Forms 102/103, admit cards" },
+    { "name": "BoS Knowledge Portal", "url": "https://boslive.icai.org", "use": "Free official PDFs, RTPs, MTPs, PYQs, webinars" },
+    { "name": "Centralized Distribution System (CDS)", "url": "https://icai-cds.org", "use": "Order free printed ICAI study modules using coupon" },
+    { "name": "ICITSS / AICITSS Registration", "url": "https://www.icaionlineregistration.org", "use": "Book IT, Orientation, Adv IT & MCS batches" },
+    { "name": "ICAI Results Portal", "url": "https://icai.nic.in", "use": "Check Foundation, Intermediate & Final exam results" }
+  ],
+  "checklist": [
+    "Decide entry route: Foundation (Class 10/12) OR Direct Entry (55% Com / 60% Non-Com / CS or CMA Inter).",
+    "Create profile on eservices.icai.org (SSP) and keep scanned marksheets, photo, signature & Aadhaar ready.",
+    "Track live cutoff dates in Section 02 above — mark SSP Registration + Exam Form + Correction Window dates in your calendar.",
+    "Redeem free printed books on icai-cds.org; start reading PDFs/MD immediately in this workspace.",
+    "Open FND (or INT/FIN), pick Paper 1, and mark each unit READ / IMP / BOTH in the left directory tree.",
+    "Keep 3–10 active study units rotating (instant 0 ms L1 cache switching — zero reload delay).",
+    "Schedule 2 full mock tests (MTP Series I & II) strictly at 2:00 PM IST before exam month."
+  ]
+}

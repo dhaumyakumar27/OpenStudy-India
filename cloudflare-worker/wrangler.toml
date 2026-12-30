@@ -1,0 +1,17 @@
+name = "caforge-api"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "*"
+
+# Uncomment after creating your R2 bucket (`npx wrangler r2 bucket create caforge-notes`):
+# [[r2_buckets]]
+# binding = "NOTES_BUCKET"
+# bucket_name = "caforge-notes"
+
+# DO NOT put secrets in wrangler.toml! Run:
+#   npx wrangler secret put RAZORPAY_KEY_ID
+#   npx wrangler secret put RAZORPAY_KEY_SECRET
+#   npx wrangler secret put SUPABASE_URL
+#   npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
